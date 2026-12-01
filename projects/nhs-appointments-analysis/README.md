@@ -29,9 +29,10 @@ Does the NHS need more staff, or can it make better use of the capacity it alrea
 ## Recommendations
 
 1. **Use existing capacity better before hiring.** The drop came from capacity, not demand, so start by redesigning the booking system rather than adding headcount.
-2. **Set a trackable target.** BOB ICB would need about 237 more appointments per 1,000 patients to reach the national average.
-3. **Fix service mapping.** About 13.5% of appointments have no usable context type, which hides where capacity goes.
-4. **Send automated reminders.** A low-cost way to cut missed appointments and get more out of the capacity that already exists.
+2. **Set a trackable target.** BOB ICB would need about 213 more appointments per 1,000 registered patients over the period to match the national rate (4,433 against 4,646).
+3. **Learn from same-sized peers.** Humber and North Yorkshire ICB and Hampshire and Isle of Wight ICB had almost the same volume in November 2021 but lost less capacity by April 2022.
+4. **Fix service mapping.** About 13.5% of appointments have no usable context type, which hides where capacity goes.
+5. **Send automated reminders.** A low-cost way to cut missed appointments and get more out of the capacity that already exists.
 
 ## Charts
 
@@ -68,7 +69,7 @@ Does the NHS need more staff, or can it make better use of the capacity it alrea
 
 - **Unclassified records:** about 13.5% of appointments (40.0M of 296.0M) have no usable context type: 9.8% "Inconsistent Mapping" and 3.7% "Unmapped".
 - **Lead times are reliable:** only about 0.06% have an unknown booking lead time.
-- **Patient list from a later year:** per-patient rates use a January 2025 registered-patient extract, around two and a half years after the appointment data, so the per-patient figures are approximate.
+- **Patient list from a later year:** per-patient rates use a January 2025 registered-patient extract, around two and a half years after the appointment data, so the 4.6% gap and the 213 figure are approximate.
 - **Daily figures are estimates:** monthly totals divided by 30, not actual working days.
 - **Unusual period:** 11 months straight after the COVID-19 lockdowns may not be a typical year.
 - **No reasons recorded:** the data has no reasons for missed appointments and no funding or staffing records.
