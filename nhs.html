@@ -352,7 +352,7 @@
     <h1>Healthcare Operations &amp; Capacity Analysis — NHS</h1>
     <div class="stack"><span>Python</span><span>pandas</span><span>matplotlib</span><span>TextBlob</span></div>
     <p class="repo-link"><a class="btn" href="https://github.com/lanngoc94/lanngoc94.github.io/tree/main/projects/nhs-appointments-analysis" target="_blank" rel="noopener noreferrer">View code on GitHub ↗</a></p>
-    <div class="kpis case-kpis"><div class="kpi"><div class="kpi-val">−23.4%</div><div class="kpi-lbl">BOB ICB appointments</div></div><div class="kpi"><div class="kpi-val">22–25%</div><div class="kpi-lbl">fall in GP and practice staff volumes</div></div><div class="kpi"><div class="kpi-val">46%</div><div class="kpi-lbl">same-day share, stable</div></div><div class="kpi"><div class="kpi-val">237</div><div class="kpi-lbl">extra appointments per 1,000 patients to reach the national average</div></div></div>
+    <div class="kpis case-kpis"><div class="kpi"><div class="kpi-val">−23.4%</div><div class="kpi-lbl">BOB ICB appointments</div></div><div class="kpi"><div class="kpi-val">22–25%</div><div class="kpi-lbl">fall in GP and practice staff volumes</div></div><div class="kpi"><div class="kpi-val">46%</div><div class="kpi-lbl">same-day share, stable</div></div><div class="kpi"><div class="kpi-val">213</div><div class="kpi-lbl">extra appointments per 1,000 patients to reach the national average</div></div></div>
     <p class="takeaway"><span class="tk-label">Key takeaway</span>BOB ICB's 23.4% drop in appointments was a capacity problem, not falling demand, so it can be fixed by redesigning bookings and closing data-quality gaps rather than hiring more staff.</p>
   </header>
   <article class="project case-page">
@@ -396,7 +396,7 @@
           </ul>
           <h3 class="insight-theme"><span class="n">03</span>BOB ICB deep dive</h3>
           <ul class="case-list">
-            <li><b>Lost capacity share:</b> measured against the 1.2M-a-day guideline, BOB ICB lost about 0.61% of national daily capacity, more than similar-sized peers E54000051 and E54000052 (0.54% and 0.53%).</li>
+            <li><b>Lost capacity share:</b> measured against the 1.2M-a-day guideline, BOB ICB lost about 0.61% of national daily capacity, more than Humber and North Yorkshire ICB and Hampshire and Isle of Wight ICB (0.54% and 0.53%), which had almost the same volume as BOB ICB in November 2021 (937K and 940K appointments against 934K).</li>
             <li><b>Different service mix:</b> BOB ICB records far fewer Planned Clinics than England (4.83% vs 9.46%) but more Planned Clinical Procedures (12.31% vs 8.68%).</li>
             <li><b>Below the national rate:</b> BOB ICB records 4.6% fewer appointments per registered patient than the national average.</li>
           </ul>
@@ -501,10 +501,10 @@ gap_pct = round((bob_rate - national_rate) / national_rate * 100, 1)
         <ol class="recs">
           <li><b>Make better use of existing capacity before hiring.</b> GP and other practice staff appointments fell together while the patient mix stayed flat, so the gap is in capacity used, not in demand.</li>
           <li><b>Start with the booking system.</b> Same-day bookings held at about 46% of the total every month, which shows a reactive system by design and the natural place to redesign.</li>
-          <li><b>Set a target to close the gap to the national average.</b> BOB ICB would need roughly 237 more appointments per 1,000 patients to match England, a clear and trackable goal.</li>
+          <li><b>Set a target to close the gap to the national average.</b> BOB ICB would need roughly 213 more appointments per 1,000 registered patients over the period to match England (4,433 against 4,646), a clear and trackable goal.</li>
           <li><b>Clean up &ldquo;Unmapped&rdquo; and &ldquo;Inconsistent Mapping&rdquo; records.</b> Appointments that are not classified properly hide where capacity goes and make the ICB harder to compare with its peers.</li>
           <li><b>Send automated appointment reminders.</b> Reminders are a low-cost way to cut non-attendance and get more out of appointments that already exist.</li>
-          <li><b>Benchmark against similar-sized peers.</b> E54000051 and E54000052 had similar capacity to BOB ICB in November but lost less of the national share by April, so they are the first places to compare working practices.</li>
+          <li><b>Benchmark against same-sized peers.</b> Humber and North Yorkshire ICB and Hampshire and Isle of Wight ICB had almost the same volume as BOB ICB in November but lost less of the national share by April, so they are the first places to compare working practices.</li>
           <li><b>Check the low share of Planned Clinics.</b> BOB ICB records 4.83% of appointments as Planned Clinics against 9.46% nationally, and more Planned Clinical Procedures (12.31% vs 8.68%), which may be a recording difference rather than a service one.</li>
           <li><b>Move to longer, more flexible contracts.</b> The drop came across almost all ICBs after the financial year ended, so planning capacity on longer, flexible contracts rather than short fixed-term ones would be more sustainable.</li>
         </ol>
@@ -515,7 +515,7 @@ gap_pct = round((bob_rate - national_rate) / national_rate * 100, 1)
           <li><b>Sense-checked first:</b> all three datasets were checked for missing values and data types, and North West London&rsquo;s 31% share of Planned Clinics was validated against registered patients rather than dismissed as duplicates.</li>
           <li><b>Unclassified records:</b> about 13.5% of national appointments have no usable context type (9.8% &ldquo;Inconsistent Mapping&rdquo; and 3.7% &ldquo;Unmapped&rdquo;, 40.0M of 296.0M), which limits how precisely capacity can be attributed by service.</li>
           <li><b>Lead times are reliable:</b> only about 0.06% of appointments have an unknown booking lead time, so the waiting-time findings rest on near-complete data.</li>
-          <li><b>Patient list from a later year:</b> per-patient rates use an NHS Digital registered-patient extract from January 2025, around two and a half years after the appointment data. Lists have grown unevenly since 2022, so the per-patient figures are approximate.</li>
+          <li><b>Patient list from a later year:</b> per-patient rates use an NHS Digital registered-patient extract from January 2025, around two and a half years after the appointment data. Lists have grown unevenly since 2022, so the 4.6% gap and the 213 figure are approximate.</li>
           <li><b>No reasons for missed appointments:</b> none of the datasets record why appointments are missed, or any symptom or condition data, so non-attendance cannot be traced to its causes.</li>
           <li><b>Daily figures are estimates:</b> daily utilisation was approximated as monthly totals divided by 30, then compared with the 1.2M-a-day planning guideline.</li>
           <li><b>Short, unusual time window:</b> 11 months of data (Aug 2021&ndash;Jun 2022), straight after the COVID-19 lockdowns, is not enough to separate seasonal patterns from one-off effects, and may not be a typical year.</li>
