@@ -352,7 +352,7 @@
     <p class="eyebrow">Case study 1 of 5 · Travel cost &amp; carbon analytics · group project</p>
     <h1>Travel Operations &amp; Carbon/Cost Tracking — Humanitarian Organisation Employer Project</h1>
     <div class="facts">
-      <div class="fact"><span class="fact-label">Tools used</span><div class="stack"><span>SQL (SQL Server)</span><span>Python</span><span>Power BI</span><span>DAX</span></div></div>
+      <div class="fact"><span class="fact-label">Tools used</span><div class="stack"><span>Python</span><span>Power BI</span><span>DAX</span></div></div>
       <div class="fact"><span class="fact-label">Dataset</span><p class="fact-data"><b>120k+ travel booking records</b> from multi-source travel agency exports, rebuilt into a trip-level fact table.</p></div>
     </div>
     <div class="kpis case-kpis"><div class="kpi"><div class="kpi-val">€18.64M</div><div class="kpi-lbl">travel spend in one view</div></div><div class="kpi"><div class="kpi-val">21.37K t</div><div class="kpi-lbl">CO2 emissions tracked</div></div><div class="kpi"><div class="kpi-val">4,365</div><div class="kpi-lbl">trips over the agency-fee cap</div></div><div class="kpi"><div class="kpi-val">~41 t</div><div class="kpi-lbl">CO2 saved by one layover change</div></div></div>
@@ -368,8 +368,7 @@
       <div class="case-block">
         <p class="case-label">Technical Execution &amp; Tools Used</p>
         <ul class="case-list">
-          <li><b>SQL</b> — data cleaning of the raw travel agency exports.</li>
-          <li><b>Python</b> — reconstructing the exports into trip-level data, exploratory analysis and visualisations.</li>
+          <li><b>Python</b> — cleaning the raw travel agency exports, reconstructing them into trip-level data, exploratory analysis and visualisations.</li>
           <li><b>Power BI</b> — interactive executive dashboard with KPI cards, route-level and journey-type breakdowns, and monthly filtering.</li>
         </ul>
       </div>
@@ -417,7 +416,7 @@
       <div class="case-block after-figs">
         <p class="case-label">Data Quality &amp; Limitations</p>
         <ul class="case-list">
-          <li><b>Reconstructed from raw exports:</b> the data came as raw, multi-source travel agency exports that had to be cleaned in SQL and rebuilt into trip-level records before any analysis.</li>
+          <li><b>Reconstructed from raw exports:</b> the data came as raw, multi-source travel agency exports that had to be cleaned in Python and rebuilt into trip-level records before any analysis.</li>
           <li><b>Savings are estimates:</b> the CO2 savings for rail shifts and layover changes are modelled from past trips, and depend on those routings being bookable.</li>
         </ul>
       </div>
