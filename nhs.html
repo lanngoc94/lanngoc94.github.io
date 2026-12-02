@@ -339,6 +339,17 @@
   .more-insights > summary:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px;}
   .more-insights .when-open, .more-insights[open] .when-closed{display:none;}
   .more-insights[open] .when-open{display:inline;}
+  /* ---------- tools & dataset box ---------- */
+  .facts{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); margin-top:16px; border:1px solid var(--line); border-radius:10px; background:var(--paper-raised); box-shadow:var(--shadow); overflow:hidden;}
+  .fact{padding:14px 16px;}
+  .fact + .fact{border-left:1px solid var(--line);}
+  .fact-label{display:block; font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent); margin-bottom:8px;}
+  .facts .stack{margin-top:0;}
+  .fact-data{margin:0; font-size:14px; line-height:1.55; color:var(--ink-soft); text-align:left;}
+  .fact-data b{color:var(--ink); font-weight:600;}
+  @media (max-width:600px){ .facts{grid-template-columns:1fr;} .fact + .fact{border-left:none; border-top:1px solid var(--line);} }
+  .card-data{font-family:'IBM Plex Mono', monospace; font-size:12px !important; line-height:1.5 !important; color:var(--ink-soft);}
+  .card-data b{color:var(--warm); font-weight:600;}
 </style>
 </head>
 <body>
@@ -350,7 +361,10 @@
   <header class="case-hero">
     <p class="eyebrow">Case study 4 of 5 · Healthcare operations</p>
     <h1>Healthcare Operations &amp; Capacity Analysis — NHS</h1>
-    <div class="stack"><span>Python</span><span>pandas</span><span>matplotlib</span><span>TextBlob</span></div>
+    <div class="facts">
+      <div class="fact"><span class="fact-label">Tools used</span><div class="stack"><span>Python (pandas, NumPy)</span><span>Matplotlib</span><span>Seaborn</span><span>TextBlob</span><span>Jupyter Notebook</span></div></div>
+      <div class="fact"><span class="fact-label">Dataset</span><p class="fact-data"><b>1.55M rows</b> across three NHS England GP appointment datasets (137,793 + 596,821 + 817,394 rows), plus an NHS Digital registered-patient list and a sample of 1,174 tweets.</p></div>
+    </div>
     <p class="repo-link"><a class="btn" href="https://github.com/lanngoc94/lanngoc94.github.io/tree/main/projects/nhs-appointments-analysis" target="_blank" rel="noopener noreferrer">View code on GitHub ↗</a></p>
     <div class="kpis case-kpis"><div class="kpi"><div class="kpi-val">−23.4%</div><div class="kpi-lbl">BOB ICB appointments</div></div><div class="kpi"><div class="kpi-val">22–25%</div><div class="kpi-lbl">fall in GP and practice staff volumes</div></div><div class="kpi"><div class="kpi-val">46%</div><div class="kpi-lbl">same-day share, stable</div></div><div class="kpi"><div class="kpi-val">237</div><div class="kpi-lbl">extra appointments per 1,000 patients to reach the national average</div></div></div>
     <p class="takeaway"><span class="tk-label">Key takeaway</span>BOB ICB's 23.4% drop in appointments was a capacity problem, not falling demand, so it can be fixed by redesigning bookings and closing data-quality gaps rather than hiring more staff.</p>
