@@ -1,0 +1,21 @@
+﻿UI,customerName,customerLastName,Full Name,customerEmailAddress,customerDOB,Customer Age
+1,David,Hernandez,David Hernandez,david.hernandez0001@example.com,02/10/2005,21
+2,Laura,Johnson Fuller,Laura Johnson Fuller,laura.johnson0002@example.com,21/06/2005,21
+3,Laura,Brown,Laura Brown,laura.brown0003@example.com,18/09/1963,63
+4,Laura,Hernandez,Laura Hernandez,laura.hernandez0004@example.com,26/12/1967,58
+5,Laura,Jones,Laura Jones,laura.jones0005@example.com,29/01/1955,71
+6,John,Hernandez,John Hernandez,john.hernandez0006@example.com,13/11/1991,35
+7,Laura,Johnson,Laura Johnson,laura.johnson0007@example.com,14/12/1996,29
+8,John,Jones,John Jones,john.jones0008@example.com,04/12/1986,39
+9,Laura,Davis,Laura Davis,laura.davis0009@example.com,16/02/1962,64
+10,Bob,Johnson,Bob Johnson,bob.johnson0010@example.com,31/05/1950,76
+11,Laura,Fernandez,Laura Fernandez,laura.hernandez0011@example.com,14/06/1952,74
+12,Alice,Davis,Alice Davis,alice.davis0012@example.com,13/01/1957,69
+13,Emily,Johnson,Emily Johnson,emily.johnson0013@example.com,05/08/1954,72
+14,Jane,Hernandez,Jane Hernandez,jane.hernandez0014@example.com,14/02/1993,33
+15,Chris,Garcia Marquez,Chris Garcia Marquez,chris.garcia0015@example.com,10/12/1991,34
+16,David,Smith,David Smith,david.smith0016@example.com,14/12/1976,49
+17,Laura,Hernina,Laura Hernina,laura.hernandez0017@example.com,08/02/1965,61
+18,Chris,Garcia,Chris Garcia,chris.garcia0018@example.com,14/07/1989,37
+19,Michael,Smith,Michael Smith,michael.smith0019@example.com,31/12/1988,37
+20,Bob,Smith,Bob Smith,bob.smith0020@example.com,17/03/1984,42
