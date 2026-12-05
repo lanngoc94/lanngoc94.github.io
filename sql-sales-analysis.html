@@ -356,7 +356,7 @@
       <div class="fact"><span class="fact-label">Tools used</span><div class="stack"><span>SQL</span><span>PostgreSQL</span><span>pgAdmin</span></div></div>
       <div class="fact"><span class="fact-label">Dataset</span><p class="fact-data"><b>Retail Dataset:</b> <b>10,000 sales transactions</b> across 4 related tables: <b>5 London stores</b>, 50 products in <b>5 categories</b> and 20 customers. Analysis covers 2006 to 2025.</p></div>
     </div>
-    <p class="repo-link"><a class="btn" href="https://github.com/lanngoc94/lanngoc94.github.io/tree/main/projects/sql-sales-analysis" target="_blank" rel="noopener noreferrer">View SQL script and data on GitHub ↗</a></p>
+    <p class="repo-link cta-row" style="margin-top:14px"><a class="btn primary" href="#sql-script">Read the full SQL script ↓</a><a class="btn" href="https://github.com/lanngoc94/lanngoc94.github.io/blob/main/projects/sql-sales-analysis/sales_performance.sql" target="_blank" rel="noopener noreferrer">SQL script on GitHub ↗</a><a class="btn" href="https://github.com/lanngoc94/lanngoc94.github.io/tree/main/projects/sql-sales-analysis/data" target="_blank" rel="noopener noreferrer">Dataset (CSV) ↗</a></p>
     <div class="kpis case-kpis"><div class="kpi"><div class="kpi-val">10,000</div><div class="kpi-lbl">rows cleaned, 0 lost</div></div><div class="kpi"><div class="kpi-val">40.4%</div><div class="kpi-lbl">of all sales from Regent Street</div></div><div class="kpi"><div class="kpi-val">~£250</div><div class="kpi-lbl">average spend in every store</div></div><div class="kpi"><div class="kpi-val">+7.8%</div><div class="kpi-lbl">sales growth, 2025 vs 2024</div></div></div>
     <p class="takeaway"><span class="tk-label">Key takeaway</span>Regent Street brings in 40.4% of all sales and is the top store in more than nine months out of ten. But customers spend about £250 per transaction in every store and every category, so the gap between stores comes from how many transactions they make, not how much people spend.</p>
   </header>
@@ -418,8 +418,8 @@ WHERE store_rank = 1
 GROUP BY store_name
 ORDER BY months_at_number_1 DESC;</code></pre>
         </div>
-        <details class="full-script">
-          <summary>Show the full SQL script</summary>
+        <details class="full-script" id="sql-script" open style="scroll-margin-top:20px">
+          <summary>Full SQL script (sales_performance.sql)</summary>
           <pre><code>/* =====================================================================
    SALES PERFORMANCE PROJECT - SIMPLE SQL VERSION (PostgreSQL)
    Author: Lan Ngoc Mau
