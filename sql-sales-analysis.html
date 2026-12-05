@@ -418,6 +418,43 @@ WHERE store_rank = 1
 GROUP BY store_name
 ORDER BY months_at_number_1 DESC;</code></pre>
         </div>
+      </div>
+
+      <div class="case-block">
+        <p class="case-label">Key Business Insights &amp; Impact</p>
+        <ul class="case-list">
+          <li><b>Growth in 2025:</b> sales rose 7.8% to £143.5K (from £133.1K), driven by more transactions (597 vs 543), while average spend per transaction dipped from £245.15 to £240.39.</li>
+          <li><b>One store dominates:</b> Regent Street brings in 40.4% of all sales from 2006 to 2025, twice as much as Oxford Street (20.1%). The other three stores bring in 10% to 16% each, and Regent Street is the top store in 207 of the 221 months with data (94%).</li>
+          <li><b>Volume, not basket size:</b> average spend is £249 to £256 in every store and £250 to £253 in every category. Regent Street’s lead comes from 4,070 transactions, twice Oxford Street and four times Carnaby Street.</li>
+          <li><b>Store growth:</b> every store grew in 2025, led by City of London, while Regent Street grew the least.</li>
+          <li><b>Category mix:</b> Home makes up 4,650 transactions, almost half of the total. Accessories (+31.8%) and Home (+21.5%) produced all of the 2025 growth, while Womenswear (−32.7%), Footwear (−13.6%) and Menswear (−11.8%) fell.</li>
+          <li><b>2025 trend:</b> the 3-month moving average rose from £10.6K in January to about £12.8K by August. August was the best month (£14.1K) and December the weakest (£9.9K).</li>
+        </ul>
+      </div>
+
+      <div class="case-block after-figs">
+        <p class="case-label">Recommendations</p>
+        <ol class="recs">
+          <li><b>Raise basket size at Regent Street.</b> It has the most transactions but grew the least, so cross-selling Home and Accessories there would lift sales without needing more footfall.</li>
+          <li><b>Recover Womenswear.</b> It fell 32.7% in 2025, the biggest drop of any category.</li>
+          <li><b>Protect Home and build on Accessories.</b> Together they produced all of the 2025 growth and pair naturally for cross-selling.</li>
+          <li><b>Check December before acting on it.</b> A December low is unusual for retail, so confirm the month’s data is complete first.</li>
+          <li><b>Fix data capture at the source.</b> Make store name mandatory at the till, add customer 500 to the customer table, and block future dates on entry.</li>
+        </ol>
+      </div>
+
+      <div class="case-block">
+        <p class="case-label">Data Quality &amp; Limitations</p>
+        <ul class="case-list">
+          <li><b>Gap in the data:</b> there are no transactions from June 2022 to December 2023, so year-on-year growth compares 2025 with 2024 only.</li>
+          <li><b>Rows kept, not deleted:</b> the 4 future-dated rows and 7 blank-store rows stay in the clean table, so totals can always be reconciled with the raw data.</li>
+          <li><b>Figures differ slightly from the Power BI dashboard,</b> which used a separate Power Query cleaning of the same data (for example £143.51K vs £143.43K for 2025).</li>
+          <li><b>Reproducible:</b> the four Retail Dataset CSV files and the full SQL script are on GitHub, so anyone can rerun the analysis.</li>
+        </ul>
+      </div>
+
+      <div class="case-block">
+        <p class="case-label">Full SQL Script</p>
         <details class="full-script" id="sql-script" open style="scroll-margin-top:20px">
           <summary>Full SQL script (sales_performance.sql)</summary>
           <pre><code>/* =====================================================================
@@ -729,39 +766,6 @@ ORDER BY sales_month;
 /* End of script */
 </code></pre>
         </details>
-      </div>
-
-      <div class="case-block">
-        <p class="case-label">Key Business Insights &amp; Impact</p>
-        <ul class="case-list">
-          <li><b>Growth in 2025:</b> sales rose 7.8% to £143.5K (from £133.1K), driven by more transactions (597 vs 543), while average spend per transaction dipped from £245.15 to £240.39.</li>
-          <li><b>One store dominates:</b> Regent Street brings in 40.4% of all sales from 2006 to 2025, twice as much as Oxford Street (20.1%). The other three stores bring in 10% to 16% each, and Regent Street is the top store in 207 of the 221 months with data (94%).</li>
-          <li><b>Volume, not basket size:</b> average spend is £249 to £256 in every store and £250 to £253 in every category. Regent Street’s lead comes from 4,070 transactions, twice Oxford Street and four times Carnaby Street.</li>
-          <li><b>Store growth:</b> every store grew in 2025, led by City of London, while Regent Street grew the least.</li>
-          <li><b>Category mix:</b> Home makes up 4,650 transactions, almost half of the total. Accessories (+31.8%) and Home (+21.5%) produced all of the 2025 growth, while Womenswear (−32.7%), Footwear (−13.6%) and Menswear (−11.8%) fell.</li>
-          <li><b>2025 trend:</b> the 3-month moving average rose from £10.6K in January to about £12.8K by August. August was the best month (£14.1K) and December the weakest (£9.9K).</li>
-        </ul>
-      </div>
-
-      <div class="case-block after-figs">
-        <p class="case-label">Recommendations</p>
-        <ol class="recs">
-          <li><b>Raise basket size at Regent Street.</b> It has the most transactions but grew the least, so cross-selling Home and Accessories there would lift sales without needing more footfall.</li>
-          <li><b>Recover Womenswear.</b> It fell 32.7% in 2025, the biggest drop of any category.</li>
-          <li><b>Protect Home and build on Accessories.</b> Together they produced all of the 2025 growth and pair naturally for cross-selling.</li>
-          <li><b>Check December before acting on it.</b> A December low is unusual for retail, so confirm the month’s data is complete first.</li>
-          <li><b>Fix data capture at the source.</b> Make store name mandatory at the till, add customer 500 to the customer table, and block future dates on entry.</li>
-        </ol>
-      </div>
-
-      <div class="case-block">
-        <p class="case-label">Data Quality &amp; Limitations</p>
-        <ul class="case-list">
-          <li><b>Gap in the data:</b> there are no transactions from June 2022 to December 2023, so year-on-year growth compares 2025 with 2024 only.</li>
-          <li><b>Rows kept, not deleted:</b> the 4 future-dated rows and 7 blank-store rows stay in the clean table, so totals can always be reconciled with the raw data.</li>
-          <li><b>Figures differ slightly from the Power BI dashboard,</b> which used a separate Power Query cleaning of the same data (for example £143.51K vs £143.43K for 2025).</li>
-          <li><b>Reproducible:</b> the four Retail Dataset CSV files and the full SQL script are on GitHub, so anyone can rerun the analysis.</li>
-        </ul>
       </div>
   </article>
     <nav class="pager" aria-label="More projects">
