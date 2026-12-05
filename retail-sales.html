@@ -383,6 +383,16 @@
           <li><b>Category mix:</b> Home accounts for around 50% of sales in every store. Accessories (+31.8%) and Home (+21.5%) grew strongly, while Womenswear (−33.2%), Footwear (−13.6%) and Menswear (−11.8%) declined.</li>
         </ul>
       </div>
+      <div class="case-block">
+        <p class="case-label">Longer-Term View (from the SQL analysis)</p>
+        <p class="desc">My <a href="sql-sales-analysis.html" style="color:var(--accent)">SQL case study</a> analyses the full history of the same data, 2006 to 2025, and adds four findings the two-year dashboard cannot show:</p>
+        <ul class="case-list">
+          <li><b>Regent Street’s lead is long-standing:</b> it brings in 40.4% of all sales since 2006, twice Oxford Street (20.1%), and was the top store in 207 of the 221 months with data (94%).</li>
+          <li><b>Footfall, not basket size, separates the stores:</b> over the full period, average spend is £249 to £256 in every store, so Regent Street leads because it has twice as many transactions as Oxford Street and four times as many as Carnaby Street.</li>
+          <li><b>2025 built steadily:</b> the 3-month moving average of sales rose from £10.6K in January to about £12.8K by August. August was the best month (£14.1K) and December the weakest (£9.9K), which is unusual for retail and worth checking.</li>
+          <li><b>Data quality issues found:</b> 7 transactions with no store name, 2 misspelt store names, 7 transactions from a customer missing from the customer table, 4 future-dated rows, and no data at all from June 2022 to December 2023.</li>
+        </ul>
+      </div>
       
       <div class="live-embed">
         <div class="live-embed-head"><span><span class="live-dot"></span>Live dashboard: click, filter and explore</span><a href="https://app.powerbi.com/view?r=eyJrIjoiNGFkNzQxODMtZTExZS00ZjM1LWJhMWQtN2U3MWRhYzE2YWRmIiwidCI6ImY4MjdhMjdkLWFjY2QtNDhjMi05YTMxLTU4MmNjODk0Y2NkNCJ9&amp;language=en-GB&amp;formatLocale=en-GB" target="_blank" rel="noopener">View interactive report ↗</a></div>
@@ -404,6 +414,8 @@
           <li><b>Learn from City of London and Carnaby Street.</b> The two fastest-growing stores (+23.6% and +17.8%) are the benchmark for what is working.</li>
           <li><b>Investigate Footwear and Menswear.</b> Both declined (&minus;13.6% and &minus;11.8%) and need a closer look before the trend sets in.</li>
           <li><b>Lift average spend, not just footfall.</b> Growth came from more transactions (+9.8%) while average spend per transaction dipped 1.8% to &pound;240.65.</li>
+          <li><b>Check December before planning around it.</b> December 2025 was the weakest month of the year (&pound;9.9K), so confirm the data is complete before acting on it.</li>
+          <li><b>Fix data capture at the source.</b> Make store name mandatory at the till, add the missing customer to the customer table, and block future dates on entry.</li>
         </ol>
       </div>
   </article>
