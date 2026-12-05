@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Lan Ngoc Mau, Data Analyst in London: SQL, Python and Power BI portfolio with five end-to-end analytics case studies.">
+<meta name="description" content="Lan Ngoc Mau, Data Analyst in London: SQL, Python and Power BI portfolio with six end-to-end analytics case studies.">
 <title>Lan Ngoc Mau — Data Analyst</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
@@ -384,7 +384,7 @@
 
   <section>
     <div class="sec-head" id="projects"><span class="sec-num">02</span><h2>Analytics Projects</h2></div>
-    <p class="lede">Five end-to-end projects, each taken from a business question to a recommendation. Open a card for the full case study, dashboards and code.</p>
+    <p class="lede">Six end-to-end projects, each taken from a business question to a recommendation. Open a card for the full case study, dashboards and code.</p>
     <div class="cards">
       <a class="card wide" href="travel-carbon-cost.html">
         <div class="card-thumb"><img src="travel-executive-summary.png" alt="Executive summary view across the full extended dataset — total spend, CO2 emissions, distance, and agency-fee-cap KPIs alongside trip volume, route-level emissions, journey-type comparisons, and exchange-cost analysis." loading="lazy"></div>
@@ -405,6 +405,17 @@
           <p>Sales grew 7.7% year on year, led by City of London (+23.6%). Home makes up about half of every store's sales, and Womenswear fell 33% even though its customers spend the most per transaction (£256), so it is worth recovering rather than dropping.</p>
           <p class="card-data"><b>Data:</b> two years of sales, 5 London stores, 5 categories</p>
           <div class="stack"><span>Power Query</span><span>Power BI</span><span>DAX</span></div>
+          <span class="card-link">Read the case study →</span>
+        </div>
+      </a>
+      <a class="card" href="sql-sales-analysis.html">
+        <div class="card-thumb"><img src="sql-sales-analysis.png" alt="SQL query using the window function SUM() OVER () to calculate each store's share of total sales, with the result table showing Regent Street at 40.4%, Oxford Street 20.1%, Bond Street 15.8%, City of London 13.5% and Carnaby Street 10.2%." loading="lazy"></div>
+        <div class="card-body">
+          <span class="card-kicker">SQL analysis · independent project</span>
+          <h3>Sales Data Cleaning &amp; Analysis in SQL — Multi-Store Retailer</h3>
+          <p>Cleaned 10,000 transactions in PostgreSQL with no rows lost, then used CTEs and window functions to show Regent Street brings in 40.4% of sales because of footfall, not basket size: customers spend about £250 in every store.</p>
+          <p class="card-data"><b>Data:</b> 10,000 transactions across 4 tables, 5 London stores</p>
+          <div class="stack"><span>SQL</span><span>PostgreSQL</span><span>pgAdmin</span></div>
           <span class="card-link">Read the case study →</span>
         </div>
       </a>
@@ -430,7 +441,7 @@
           <span class="card-link">Read the case study →</span>
         </div>
       </a>
-      <a class="card" href="turtle-games.html">
+      <a class="card wide" href="turtle-games.html">
         <div class="card-thumb"><img src="fig05.png" alt="Scatter plot of predicted versus actual loyalty points from the linear regression model, showing negative predictions at the low end and underestimation at the high end" loading="lazy"></div>
         <div class="card-body">
           <span class="card-kicker">Predictive modelling &amp; NLP</span>
