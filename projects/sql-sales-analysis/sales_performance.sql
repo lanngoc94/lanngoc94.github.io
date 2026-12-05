@@ -8,13 +8,6 @@
      3. Check the data (find the problems)
      4. Build ONE clean table
      5. Answer the business questions
-
-   How to run: pgAdmin > your database > Query Tool.
-   Highlight one block at a time and press F5.
-
-   Before you start, in Excel: save each sheet as CSV UTF-8 (stores,
-   products, customers, transactions). UK dates like 21/06/2005 load as
-   text and are converted to real dates with TO_DATE in Step 4.
    ===================================================================== */
 
 
