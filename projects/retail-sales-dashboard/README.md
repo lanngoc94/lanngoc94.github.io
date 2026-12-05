@@ -15,6 +15,8 @@ A multi-store retailer with five London stores and five product categories needs
 
 **Recommendation:** prioritise recovering Womenswear, which has the highest average transaction value (£256), and use Regent Street's footfall to raise basket size by cross-selling Home and Accessories.
 
+The same data is cleaned and analysed in code in the [SQL sales analysis](../sql-sales-analysis) project.
+
 ## Dashboard
 
 ![Retail sales performance dashboard](images/sales_dashboard.png)

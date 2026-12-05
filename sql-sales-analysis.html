@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Data Cleaning &amp; Analysis in SQL — Multi-Store Retailer | Lan Ngoc Mau</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --paper:#F6F5F0;
+    --paper-raised:#FFFFFF;
+    --ink:#171B18;
+    --ink-soft:#4B534C;
+    --line:#DAD9CF;
+    --accent:#2E6B5C;
+    --accent-soft:#E4EEE9;
+    --warm:#B9762F;
+    --warm-soft:#F3E6D4;
+    --shadow: 0 1px 2px rgba(23,27,24,0.06), 0 8px 24px rgba(23,27,24,0.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#12160F;
+      --paper-raised:#191E17;
+      --ink:#EDEFE9;
+      --ink-soft:#A9B2A5;
+      --line:#2C3229;
+      --accent:#6FBBA3;
+      --accent-soft:#1D2C25;
+      --warm:#E4A25C;
+      --warm-soft:#2C2417;
+      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#12160F;
+    --paper-raised:#191E17;
+    --ink:#EDEFE9;
+    --ink-soft:#A9B2A5;
+    --line:#2C3229;
+    --accent:#6FBBA3;
+    --accent-soft:#1D2C25;
+    --warm:#E4A25C;
+    --warm-soft:#2C2417;
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 39px, var(--line) 39px 40px),
+      var(--paper);
+    background-attachment:local;
+    color:var(--ink);
+    font-family:'IBM Plex Sans', system-ui, sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent-soft); color:var(--ink);}
+
+  .wrap{max-width:760px; margin:0 auto; padding:64px 28px 96px;}
+
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; text-wrap:balance; margin:0;}
+
+  /* ---------- header ---------- */
+  header{margin-bottom:56px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:0.09em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 14px;
+  }
+  h1{font-size:clamp(2.4rem, 5vw, 3.1rem); line-height:1.05;}
+  .role{
+    font-family:'IBM Plex Mono', monospace; font-size:14px; color:var(--ink-soft);
+    margin-top:10px;
+  }
+  .pitch{margin-top:22px; font-size:17px; color:var(--ink-soft);}
+
+  .contact-line{
+    display:flex; flex-wrap:wrap; gap:16px; margin-top:20px;
+    font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--ink-soft);
+  }
+  .contact-line a{color:var(--accent); text-decoration:none; border-bottom:1px solid var(--accent-soft);}
+  .contact-line a:hover{border-bottom-color:var(--accent);}
+
+  .ruler{
+    display:flex; align-items:flex-end; gap:0; height:14px; margin:40px 0 0;
+    border-bottom:1px solid var(--line);
+  }
+  .ruler span{flex:1; border-left:1px solid var(--line); height:6px;}
+  .ruler span:nth-child(4n+1){height:12px; border-left-color:var(--ink-soft);}
+
+  html{scroll-behavior:smooth;}
+  /* ---------- KPI strip ---------- */
+  .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:28px;}
+  .kpi{background:var(--paper-raised); border:1px solid var(--line); border-radius:10px; padding:14px 14px 12px; box-shadow:var(--shadow);}
+  .kpi-val{font-family:'Fraunces', serif; font-weight:600; font-size:1.7rem; line-height:1.1; color:var(--accent); font-variant-numeric:tabular-nums;}
+  .kpi-lbl{font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.03em; color:var(--ink-soft); margin-top:6px; line-height:1.4;}
+  @media (max-width:600px){ .kpis{grid-template-columns:repeat(2,1fr);} }
+
+  /* ---------- jump menu ---------- */
+  .jump{position:sticky; top:0; z-index:20; margin:0 -28px; padding:10px 28px; background:color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--line); display:flex; gap:6px; overflow-x:auto; scrollbar-width:none;}
+  .jump::-webkit-scrollbar{display:none;}
+  .jump a{font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--ink-soft); text-decoration:none; padding:5px 10px; border-radius:6px; white-space:nowrap;}
+  .jump a:hover{color:var(--accent); background:var(--accent-soft);}
+  .sec-head{scroll-margin-top:72px;}
+  @media (max-width:480px){ .jump{margin:0 -18px; padding:10px 18px;} }
+
+  /* ---------- insight-first takeaway ---------- */
+  .takeaway{margin:14px 0 4px; padding:12px 16px; border-left:3px solid var(--accent); background:var(--accent-soft); border-radius:0 8px 8px 0; font-size:15px; color:var(--ink); line-height:1.55;}
+  .takeaway .tk-label{display:block; font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent); margin-bottom:4px;}
+
+  /* ---------- live dashboard slot ---------- */
+  .live-embed{margin-top:18px; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--paper);}
+  .live-embed-head{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line); font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft);}
+  .live-dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:#3BA55C; margin-right:7px; vertical-align:middle;}
+  .live-embed iframe{display:block; width:100%; aspect-ratio:16/10; border:0;}
+  .live-embed-head a{color:var(--accent); text-decoration:none;}
+
+  /* ---------- section shell ---------- */
+  section{margin-top:64px;}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:22px;}
+  .sec-num{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--warm);}
+  h2{font-size:1.5rem;}
+
+  p{margin:0 0 14px; color:var(--ink);}
+  .lede{color:var(--ink-soft);}
+
+  /* ---------- skills ---------- */
+  .skill-group{margin-bottom:20px;}
+  .skill-group h3{
+    font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:12.5px;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:10px;
+  }
+  .tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; padding:5px 10px;
+    border:1px solid var(--line); border-radius:5px; background:var(--paper-raised);
+    color:var(--ink);
+  }
+
+  /* ---------- projects ---------- */
+  .project{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:10px;
+    padding:26px 26px 24px; margin-bottom:20px; box-shadow:var(--shadow);
+  }
+  .project-head{display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;}
+  .fig-group{display:flex; align-items:baseline; gap:10px;}
+  .fig{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft);}
+  .grade{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--warm);
+    border:1px solid var(--warm-soft); background:var(--warm-soft); border-radius:4px; padding:2px 7px;
+  }
+  .proj-num{color:var(--warm); margin-right:2px;}
+  .project h3{font-family:'Fraunces', serif; font-size:1.22rem; font-weight:600; margin-top:2px;}
+  .project .desc{margin-top:10px; color:var(--ink-soft); font-size:15px;}
+  .stack{display:flex; flex-wrap:wrap; gap:7px; margin-top:16px;}
+  .case-block{margin-top:14px;}
+  .case-block:first-of-type{margin-top:10px;}
+  .case-block .desc{margin:0;}
+  .case-label{
+    font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:11.5px;
+    letter-spacing:0.05em; text-transform:uppercase; color:var(--warm); margin:0 0 6px;
+  }
+  .case-list{margin:0; padding-left:18px;}
+  .case-list li{margin-bottom:6px; font-size:14.5px; color:var(--ink-soft);}
+  .case-list li::marker{color:var(--accent);}
+  .case-list.sub-list{margin-top:6px;}
+  .case-list.sub-list li{margin-bottom:4px;}
+  .case-list li b{color:var(--ink); font-weight:600;}
+  .dashboard-shot{margin:18px 0 0; padding:0;}
+  .dashboard-shot img{
+    width:100%; display:block; border-radius:8px; border:1px solid var(--line);
+    box-shadow:var(--shadow);
+  }
+  .dashboard-shot figcaption{
+    margin-top:9px; font-family:'IBM Plex Mono', monospace; font-size:11.5px;
+    color:var(--ink-soft); line-height:1.5;
+  }
+  .cert-shot{max-width:560px;}
+  .cert-shot img{background:#fff;}
+  .dashboard-shot figcaption em{color:var(--accent); font-style:normal;}
+  .segment-table{
+    width:100%; border-collapse:collapse; margin-top:16px; font-size:13.5px;
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:8px; overflow:hidden;
+  }
+  .segment-table th, .segment-table td{
+    padding:9px 12px; text-align:left; border-bottom:1px solid var(--line);
+  }
+  .segment-table th{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--ink-soft); background:var(--paper); font-weight:600;
+  }
+  .segment-table td:first-child{font-weight:600; color:var(--accent); white-space:nowrap;}
+  .segment-table td:nth-child(2){font-family:'IBM Plex Mono', monospace; font-variant-numeric:tabular-nums;}
+  .segment-table tr:last-child td{border-bottom:none;}
+  .code-block{margin-top:18px;}
+  .code-label{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-soft);
+    margin:0 0 8px;
+  }
+  .code-block pre{
+    margin:0; padding:16px 18px; background:var(--paper); border:1px solid var(--line);
+    border-radius:8px; overflow-x:auto;
+  }
+  details.full-script{margin-top:14px;}
+  details.full-script summary{
+    cursor:pointer; list-style:none; user-select:none;
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600;
+    color:var(--accent); padding:9px 14px; border:1px solid var(--line); border-radius:7px;
+    background:var(--accent-soft); display:inline-flex; align-items:center; gap:8px;
+  }
+  details.full-script summary::-webkit-details-marker{display:none;}
+  details.full-script summary::before{content:"▸"; font-size:11px; transition:transform 0.15s ease;}
+  details.full-script[open] summary::before{transform:rotate(90deg);}
+  details.full-script[open] summary{border-radius:7px 7px 0 0; margin-bottom:0;}
+  details.full-script pre{
+    margin:0; padding:16px 18px; background:var(--paper); border:1px solid var(--line); border-top:none;
+    border-radius:0 0 7px 7px; overflow:auto; max-height:520px;
+  }
+  details.full-script code{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; line-height:1.6; color:var(--ink);
+    white-space:pre;
+  }
+  .code-block code{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; line-height:1.65; color:var(--ink);
+    white-space:pre;
+  }
+  .stack span{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; padding:3px 8px;
+    border-radius:4px; background:var(--accent-soft); color:var(--accent);
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid; grid-template-columns:1fr; gap:18px;}
+  .note{
+    border-left:3px solid var(--warm); background:var(--warm-soft); border-radius:0 8px 8px 0;
+    padding:14px 18px; font-size:14.5px; color:var(--ink-soft);
+  }
+  .note b{color:var(--ink); font-weight:600;}
+
+  /* ---------- experience & education ---------- */
+  .entry{margin-bottom:26px;}
+  .entry:last-child{margin-bottom:0;}
+  .entry-head{display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;}
+  .entry-head h3{font-family:'Fraunces', serif; font-size:1.1rem; font-weight:600;}
+  .entry-org{font-size:14px; color:var(--ink-soft); margin-top:2px;}
+  .entry-date{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft); white-space:nowrap;}
+  .entry ul{margin:12px 0 0; padding-left:18px;}
+  .entry li{margin-bottom:8px; font-size:14.5px; color:var(--ink-soft);}
+  .entry li b{color:var(--ink); font-weight:600;}
+  .entry li::marker{color:var(--accent);}
+
+  /* ---------- contact ---------- */
+  .contact-card{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:10px;
+    padding:26px; display:flex; flex-direction:column; gap:14px; box-shadow:var(--shadow);
+  }
+  .contact-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+  .contact-label{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft); width:110px; flex-shrink:0;}
+  a.mail{color:var(--accent); text-decoration:none; font-weight:500; border-bottom:1px solid var(--accent-soft);}
+  a.mail:hover{border-bottom-color:var(--accent);}
+  .placeholder{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--ink-soft);
+    border:1px dashed var(--line); border-radius:6px; padding:5px 10px; background:transparent;
+  }
+
+  footer{margin-top:64px; padding-top:24px; border-top:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;}
+
+  /* ---------- justified body text ---------- */
+  .pitch, .lede, .desc, .note, .case-list li, .entry li{
+    text-align:justify; text-justify:inter-word; hyphens:auto; -webkit-hyphens:auto;
+  }
+
+  @media (max-width:480px){
+    .wrap{padding:44px 18px 72px;}
+    .contact-label{width:auto;}
+    .entry-date{white-space:normal;}
+  }
+
+  [hidden]{display:none!important}
+  /* ---------- hero actions ---------- */
+  .cta-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;}
+  .btn{display:inline-flex; align-items:center; gap:6px; font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:600; padding:9px 14px; border-radius:7px; text-decoration:none; border:1px solid var(--accent); color:var(--accent); background:var(--paper-raised);}
+  .btn:hover{background:var(--accent-soft);}
+  .btn.primary{background:var(--accent); color:var(--paper-raised);}
+  .btn.primary:hover{filter:brightness(1.08); background:var(--accent);}
+  .pitch{text-align:left;}
+  @media (max-width:520px){ .desc, .lede, .note, .case-list li, .entry li{text-align:left;} }
+  .rtw{color:var(--accent); font-weight:600;}
+  /* ---------- project cards ---------- */
+  .cards{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .card{display:flex; flex-direction:column; background:var(--paper-raised); border:1px solid var(--line); border-radius:10px; overflow:hidden; box-shadow:var(--shadow); text-decoration:none; color:inherit; transition:transform .15s ease, border-color .15s ease;}
+  .card:hover{transform:translateY(-2px); border-color:var(--accent);}
+  .card.wide{grid-column:1 / -1;}
+  .card-thumb{aspect-ratio:16/9; overflow:hidden; border-bottom:1px solid var(--line); background:var(--paper);}
+  .card-thumb img{width:100%; height:100%; object-fit:cover; object-position:top left; display:block;}
+  .card-body{padding:16px 18px 18px; display:flex; flex-direction:column; gap:10px; flex:1;}
+  .card-kicker{font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; color:var(--warm);}
+  .card h3{font-family:'Fraunces', serif; font-size:1.12rem; line-height:1.25;}
+  .card p{margin:0; font-size:14.5px; color:var(--ink-soft); line-height:1.5;}
+  .card .stack{margin-top:auto; padding-top:4px;}
+  .card-link{font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600; color:var(--accent);}
+  @media (max-width:640px){ .cards{grid-template-columns:1fr;} }
+  /* ---------- case study pages ---------- */
+  .crumbs{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:'IBM Plex Mono', monospace; font-size:12.5px; margin-bottom:28px;}
+  .crumbs a{color:var(--accent); text-decoration:none;}
+  .case-hero h1{font-size:clamp(1.8rem, 4.5vw, 2.4rem); line-height:1.1; margin-top:6px;}
+  .case-hero .stack{margin-top:14px;}
+  .case-page{margin-top:22px;}
+  .repo-link{margin:14px 0 0;}
+  .case-kpis{margin:18px 0 16px;}
+  .case-kpis .kpi-val{font-size:1.35rem;}
+  .pager{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:40px;}
+  .pager a{display:block; padding:14px 16px; border:1px solid var(--line); border-radius:9px; background:var(--paper-raised); text-decoration:none; color:var(--ink);}
+  .pager a:hover{border-color:var(--accent);}
+  .pager small{display:block; font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-soft); margin-bottom:3px;}
+  .pager .next{text-align:right; grid-column:2;}
+  @media (max-width:520px){ .pager{grid-template-columns:1fr;} .pager .next{grid-column:1;} }
+  /* ---------- core question, recommendations ---------- */
+  .core-q{margin:0 0 22px; padding:16px 18px; border:1px solid var(--accent); border-radius:10px; background:var(--accent-soft); font-family:'Fraunces', serif; font-size:1.12rem; line-height:1.45; color:var(--ink);}
+  .core-q .tk-label{display:block; font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent); margin-bottom:6px;}
+  .recs{margin:0; padding:0; list-style:none; counter-reset:rec;}
+  .recs li{counter-increment:rec; position:relative; padding:0 0 0 38px; margin-bottom:12px; font-size:14.5px; color:var(--ink-soft); line-height:1.55;}
+  .recs li::before{content:counter(rec); position:absolute; left:0; top:1px; width:26px; height:26px; border-radius:50%; background:var(--accent); color:var(--paper-raised); font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600; display:flex; align-items:center; justify-content:center;}
+  .recs li b{display:block; color:var(--ink); font-weight:600;}
+  .case-block.after-figs{margin-top:28px;}
+  @media (max-width:700px){ .live-embed iframe{display:none;} .live-embed .mobile-note{display:block;} }
+  .live-embed .mobile-note{display:none; padding:10px 14px; font-size:13px; color:var(--ink-soft);}
+  /* ---------- tools & dataset box ---------- */
+  .facts{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); margin-top:16px; border:1px solid var(--line); border-radius:10px; background:var(--paper-raised); box-shadow:var(--shadow); overflow:hidden;}
+  .fact{padding:14px 16px;}
+  .fact + .fact{border-left:1px solid var(--line);}
+  .fact-label{display:block; font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent); margin-bottom:8px;}
+  .facts .stack{margin-top:0;}
+  .fact-data{margin:0; font-size:14px; line-height:1.55; color:var(--ink-soft); text-align:left;}
+  .fact-data b{color:var(--ink); font-weight:600;}
+  @media (max-width:600px){ .facts{grid-template-columns:1fr;} .fact + .fact{border-left:none; border-top:1px solid var(--line);} }
+  .card-data{font-family:'IBM Plex Mono', monospace; font-size:12px !important; line-height:1.5 !important; color:var(--ink-soft);}
+  .card-data b{color:var(--warm); font-weight:600;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="index.html#projects">← All projects</a>
+    <span><a href="Lan_Ngoc_Mau_CV.pdf" target="_blank" rel="noopener">CV</a> · <a href="mailto:lanngok@gmail.com">Email</a></span>
+  </nav>
+  <header class="case-hero">
+    <p class="eyebrow">Case study 3 of 6 · SQL analysis · independent project</p>
+    <h1>Sales Data Cleaning &amp; Analysis in SQL — Multi-Store Retailer</h1>
+    <div class="facts">
+      <div class="fact"><span class="fact-label">Tools used</span><div class="stack"><span>SQL</span><span>PostgreSQL</span><span>pgAdmin</span></div></div>
+      <div class="fact"><span class="fact-label">Dataset</span><p class="fact-data"><b>10,000 sales transactions</b> across 4 related tables: <b>5 London stores</b>, 50 products in <b>5 categories</b> and 20 customers. Analysis covers 2006 to 2025.</p></div>
+    </div>
+    <p class="repo-link"><a class="btn" href="https://github.com/lanngoc94/lanngoc94.github.io/tree/main/projects/sql-sales-analysis" target="_blank" rel="noopener noreferrer">View SQL script on GitHub ↗</a></p>
+    <div class="kpis case-kpis"><div class="kpi"><div class="kpi-val">10,000</div><div class="kpi-lbl">rows cleaned, 0 lost</div></div><div class="kpi"><div class="kpi-val">40.4%</div><div class="kpi-lbl">of all sales from Regent Street</div></div><div class="kpi"><div class="kpi-val">~£250</div><div class="kpi-lbl">average spend in every store</div></div><div class="kpi"><div class="kpi-val">+7.8%</div><div class="kpi-lbl">sales growth, 2025 vs 2024</div></div></div>
+    <p class="takeaway"><span class="tk-label">Key takeaway</span>Regent Street brings in 40.4% of all sales and is the top store in more than nine months out of ten. But customers spend about £250 per transaction in every store and every category, so the gap between stores comes from how many transactions they make, not how much people spend.</p>
+  </header>
+  <article class="project case-page">
+      <div class="core-q"><span class="tk-label">Core question</span>Can the raw sales data be trusted, and what really drives the differences in sales between stores and product categories?</div>
+
+      <div class="case-block">
+        <p class="case-label">Business Context &amp; Problem</p>
+        <p class="desc">A retailer with five London stores keeps its stores, products, customers and transactions in separate Excel sheets, with misspelt store names, blank values, IDs that do not match and dates in the future. I loaded the four tables into PostgreSQL, profiled and cleaned the data in SQL without deleting any rows, proved nothing was lost, and then answered nine business questions, from simple totals to rankings, running totals and moving averages. The same data feeds my <a href="retail-sales.html" style="color:var(--accent)">Retail Sales Performance Dashboard</a> in Power BI; this project rebuilds the cleaning and analysis in code.</p>
+      </div>
+
+      <div class="case-block">
+        <p class="case-label">Data Quality Issues Found &amp; Fixed</p>
+        <table class="segment-table">
+          <thead><tr><th>Issue</th><th>Scale</th><th>How it was handled</th></tr></thead>
+          <tbody>
+            <tr><td>Blank store names</td><td>7 rows</td><td>Labelled “Unknown” and left out of store rankings</td></tr>
+            <tr><td>Misspelt store names</td><td>2 stores</td><td>Store_OxfortStreet and Store_Cityoflondon corrected with <code>CASE</code></td></tr>
+            <tr><td>Customer missing from customer table</td><td>7 rows</td><td>Customer 500 found with <code>NOT IN</code>; rows kept</td></tr>
+            <tr><td>Future-dated transactions</td><td>4 rows</td><td>Kept in the table, filtered out of the analysis (2006 to 2025 only)</td></tr>
+            <tr><td>UK dates stored as text</td><td>All rows</td><td>Converted with <code>TO_DATE(…, 'DD/MM/YYYY')</code></td></tr>
+            <tr><td>Duplicate transaction IDs</td><td>None</td><td>Checked with <code>GROUP BY … HAVING COUNT(*) &gt; 1</code></td></tr>
+          </tbody>
+        </table>
+        <p class="desc" style="margin-top:12px">After cleaning, the clean table has the same 10,000 rows and the same total value as the raw table, so no data was lost.</p>
+      </div>
+
+      <div class="case-block">
+        <p class="case-label">Technical Execution &amp; Tools Used</p>
+        <ul class="case-list">
+          <li><b>Profiling:</b> row counts, blank checks, duplicate checks with <code>HAVING</code>, and orphan IDs with a <code>NOT IN</code> subquery.</li>
+          <li><b>Cleaning:</b> one clean table built with <code>CREATE TABLE … AS</code>, <code>CASE</code> to fix store names, <code>LEFT JOIN</code> to add product categories, and <code>TO_DATE</code> and <code>EXTRACT</code> for year and month.</li>
+          <li><b>Analysis:</b> <code>GROUP BY</code> aggregates, conditional aggregation (<code>SUM(CASE WHEN …)</code>) for year-on-year comparison, and <code>NULLIF</code> for safe percentages.</li>
+          <li><b>CTEs and window functions:</b> <code>RANK</code> and <code>DENSE_RANK</code> to rank stores each month, <code>SUM() OVER ()</code> for share of total, a running total, and a 3-month moving average with <code>ROWS BETWEEN 2 PRECEDING AND CURRENT ROW</code>.</li>
+        </ul>
+        <div class="code-block">
+          <p class="code-label">Cleaning store names in one step</p>
+          <pre><code>CASE
+    WHEN t.store_name IS NULL OR t.store_name = &#x27;&#x27; THEN &#x27;Unknown&#x27;
+    WHEN t.store_name = &#x27;Store_OxfortStreet&#x27;       THEN &#x27;Store_OxfordStreet&#x27;
+    WHEN t.store_name = &#x27;Store_Cityoflondon&#x27;       THEN &#x27;Store_CityofLondon&#x27;
+    ELSE t.store_name
+END AS store_name</code></pre>
+        </div>
+        <div class="code-block">
+          <p class="code-label">CTE + window function: which store is number 1 most often, month by month?</p>
+          <pre><code>WITH sales_per_store AS (
+    SELECT store_name, sales_year, sales_month,
+           SUM(value_gbp) AS total_sales,
+           DENSE_RANK() OVER (PARTITION BY sales_year, sales_month
+                              ORDER BY SUM(value_gbp) DESC) AS store_rank
+    FROM sales_clean
+    WHERE sales_year &lt;= 2025 AND store_name &lt;&gt; 'Unknown'
+    GROUP BY store_name, sales_year, sales_month
+)
+SELECT store_name, COUNT(*) AS months_at_number_1
+FROM sales_per_store
+WHERE store_rank = 1
+GROUP BY store_name
+ORDER BY months_at_number_1 DESC;</code></pre>
+        </div>
+        <details class="full-script">
+          <summary>Show the full SQL script</summary>
+          <pre><code>/* =====================================================================
+   SALES PERFORMANCE PROJECT - SIMPLE SQL VERSION (PostgreSQL)
+   Author: Lan Ngoc Mau
+
+   Five steps, plain SQL only:
+     1. Create the tables
+     2. Import the CSV files
+     3. Check the data (find the problems)
+     4. Build ONE clean table
+     5. Answer the business questions
+
+   How to run: pgAdmin &gt; your database &gt; Query Tool.
+   Highlight one block at a time and press F5.
+
+   Before you start, in Excel: save each sheet as CSV UTF-8 (stores,
+   products, customers, transactions). UK dates like 21/06/2005 load as
+   text and are converted to real dates with TO_DATE in Step 4.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   STEP 1. CREATE THE TABLES
+   Column order must match the CSV files.
+   --------------------------------------------------------------------- */
+
+-- Run Step 1 ONCE only. Running it again deletes the tables and anything
+-- you imported. To start over, remove the &quot;--&quot; on the next line and run it:
+-- DROP TABLE IF EXISTS sales_clean, transactions, customers, products, stores;
+
+CREATE TABLE stores (
+    store_id    INTEGER,
+    store_name  TEXT
+);
+
+CREATE TABLE products (
+    product_id        INTEGER,
+    product_name      TEXT,
+    product_category  TEXT
+);
+
+CREATE TABLE customers (
+    customer_id  INTEGER,      -- called &quot;UI&quot; in the Excel file
+    first_name   TEXT,
+    last_name    TEXT,
+    full_name    TEXT,
+    email        TEXT,
+    birth_date   TEXT,         -- UK date text, e.g. 21/06/2005
+    age          INTEGER
+);
+
+CREATE TABLE transactions (
+    transaction_id    INTEGER,
+    customer_id       INTEGER,
+    product_id        INTEGER,
+    store_name        TEXT,
+    transaction_date  TEXT,     -- UK date text, converted in Step 4
+    value_gbp         NUMERIC(10,2)
+);
+
+
+/* ---------------------------------------------------------------------
+   STEP 2. IMPORT THE CSV FILES
+   In pgAdmin: right-click each table &gt; Import/Export Data &gt; Import &gt;
+   choose the CSV &gt; Options: Header ON, Delimiter &quot;,&quot; &gt; OK.
+   Then check the row counts. Expect 5 / 50 / 20 / 10,000.
+   --------------------------------------------------------------------- */
+SELECT COUNT(*) FROM stores;
+SELECT COUNT(*) FROM products;
+SELECT COUNT(*) FROM customers;
+SELECT COUNT(*) FROM transactions;
+
+
+/* ---------------------------------------------------------------------
+   STEP 3. CHECK THE DATA (find the problems before fixing them)
+   --------------------------------------------------------------------- */
+
+-- 3a. Blank store names. Expect 7.
+SELECT COUNT(*) AS blank_store_names
+FROM transactions
+WHERE store_name IS NULL OR store_name = &#x27;&#x27;;
+
+-- 3b. Duplicate transaction IDs. Expect no rows.
+SELECT transaction_id, COUNT(*)
+FROM transactions
+GROUP BY transaction_id
+HAVING COUNT(*) &gt; 1;
+
+-- 3c. Store name spellings. Look for Store_OxfortStreet and Store_Cityoflondon.
+SELECT store_name, COUNT(*)
+FROM transactions
+GROUP BY store_name
+ORDER BY store_name;
+
+-- 3d. Customers in transactions but missing from the customers table.
+--     Expect customer 500, 7 rows.
+SELECT customer_id, COUNT(*)
+FROM transactions
+WHERE customer_id NOT IN (SELECT customer_id FROM customers)
+GROUP BY customer_id;
+
+-- 3e. First and last date. Expect 2006 to January 2027 (4 future rows).
+SELECT MIN(TO_DATE(transaction_date, &#x27;DD/MM/YYYY&#x27;)) AS first_date,
+       MAX(TO_DATE(transaction_date, &#x27;DD/MM/YYYY&#x27;)) AS last_date
+FROM transactions;
+
+
+/* ---------------------------------------------------------------------
+   STEP 4. BUILD ONE CLEAN TABLE
+   Fixes: store spellings, blank stores -&gt; &#x27;Unknown&#x27;.
+   Adds: product category, year and month.
+   Nothing is deleted. Rows after 2025 are kept but left out in Step 5.
+   --------------------------------------------------------------------- */
+
+DROP TABLE IF EXISTS sales_clean;
+
+CREATE TABLE sales_clean AS
+SELECT
+    t.transaction_id,
+    t.customer_id,
+    TO_DATE(t.transaction_date, &#x27;DD/MM/YYYY&#x27;)                      AS transaction_date,
+    EXTRACT(YEAR  FROM TO_DATE(t.transaction_date, &#x27;DD/MM/YYYY&#x27;)) AS sales_year,
+    EXTRACT(MONTH FROM TO_DATE(t.transaction_date, &#x27;DD/MM/YYYY&#x27;)) AS sales_month,
+    CASE
+        WHEN t.store_name IS NULL OR t.store_name = &#x27;&#x27; THEN &#x27;Unknown&#x27;
+        WHEN t.store_name = &#x27;Store_OxfortStreet&#x27;       THEN &#x27;Store_OxfordStreet&#x27;
+        WHEN t.store_name = &#x27;Store_Cityoflondon&#x27;       THEN &#x27;Store_CityofLondon&#x27;
+        ELSE t.store_name
+    END AS store_name,
+    p.product_category,
+    t.value_gbp
+FROM public.transactions t
+LEFT JOIN public.products p ON p.product_id = t.product_id;
+
+
+-- 4a. Check nothing was lost: same rows and same total as the original.
+SELECT COUNT(*), SUM(value_gbp) FROM transactions;
+SELECT COUNT(*), SUM(value_gbp) FROM sales_clean;
+
+-- 4b. Store names are now correct.
+SELECT store_name, COUNT(*)
+FROM sales_clean
+GROUP BY store_name
+ORDER BY store_name;
+
+
+/* ---------------------------------------------------------------------
+   STEP 5. BUSINESS QUESTIONS (one query per dashboard visual)
+   All use 2006 to 2025: WHERE sales_year &lt;= 2025
+   --------------------------------------------------------------------- */
+
+-- Q1a. How are we doing overall?
+SELECT
+    SUM(value_gbp)            AS total_sales,
+    COUNT(*)                  AS transactions,
+    ROUND(AVG(value_gbp), 2)  AS avg_sale
+FROM sales_clean
+WHERE sales_year &lt;= 2025;
+
+-- Q1b. How does 2025 compare with 2024?
+SELECT
+    sales_year,
+    SUM(value_gbp)            AS total_sales,
+    COUNT(*)                  AS transactions,
+    ROUND(AVG(value_gbp), 2)  AS avg_sale
+FROM sales_clean
+WHERE sales_year IN (2024, 2025)
+GROUP BY sales_year
+ORDER BY sales_year;
+
+-- In general, Total sales values of 2025 was larger than 2024 (143510.59 vs 133114.03)
+-- more transaction in 2025 (597 vs 543)
+-- while average sales per transaction in 2024 was slightly higher (245.15 vs 240.39)
+
+
+-- Q2. How do sales move month by month, and which store leads?
+
+SELECT sales_year, sales_month, store_name,
+       SUM(value_gbp) AS total_sales,
+       RANK() OVER (PARTITION BY sales_year, sales_month
+                    ORDER BY SUM(value_gbp) DESC) AS store_rank
+FROM sales_clean
+WHERE sales_year &lt;= 2025 AND store_name &lt;&gt; &#x27;Unknown&#x27;
+GROUP BY sales_year, sales_month, store_name
+ORDER BY sales_year, sales_month, store_rank;
+
+-- Monthly ranking feeds the line chart; see Q8 for how often each store leads.
+
+
+-- Q3. What share of total sales (2006-2025) does each store bring in?
+
+SELECT store_name,
+       SUM(value_gbp) as total_sales,
+       ROUND(100.0 * SUM(value_gbp) / SUM(SUM(value_gbp)) OVER (), 1) AS pct_of_total
+FROM sales_clean
+WHERE sales_year &lt;= 2025 AND store_name &lt;&gt; &#x27;Unknown&#x27;
+GROUP BY store_name
+ORDER BY pct_of_total DESC;
+
+-- Regent Street accounts for 40.4% in total sales of the company, which is twice as much as the 2nd store Oxford Street.
+-- The other 3 stores each bring in between 10% and 16%.
+
+-- Q4. Which stores grew or shrank compared with the year before?
+--     2025 vs 2024, side by side.
+SELECT store_name,
+       sales_2024, 
+	   sales_2025,
+	   ROUND(100.0 * (sales_2025 - sales_2024) / NULLIF(sales_2024, 0), 1) AS growth_pct
+FROM ( SELECT store_name,
+       SUM(CASE WHEN sales_year = 2024 THEN value_gbp ELSE 0 END) AS sales_2024,
+	   SUM(CASE WHEN sales_year = 2025 THEN value_gbp ELSE 0 END) AS sales_2025
+FROM sales_clean
+WHERE store_name &lt;&gt; &#x27;Unknown&#x27;
+GROUP BY store_name) as yearly
+ORDER BY growth_pct DESC;
+
+-- All stores show growth from 2024 to 2025, with City of London stores being the highest growth 
+-- and Regent Street being the least. 
+
+-- Q5. Do the busiest stores also have the highest spend per transaction?
+
+SELECT store_name, 
+       COUNT(*) as number_of_transactions,
+	   ROUND(AVG(value_gbp), 2) as average_spend_per_transaction
+FROM sales_clean
+WHERE sales_year &lt;= 2025
+GROUP BY store_name
+ORDER BY number_of_transactions DESC;
+
+-- Customers spend about the same per transaction in every store, between £249 and £256.
+-- Regent Street has 4,070 transactions, twice as many as Oxford Street and four times as many as Carnaby Street, 
+-- while the busiest stores don&#x27;t have the highest average spend.
+
+-- Q6. Which categories sell most often, and which earn most per transaction?
+
+SELECT product_category, 
+       COUNT(*) as number_of_transactions,
+	   ROUND(AVG(value_gbp), 2) as average_spend_per_transactions
+FROM sales_clean
+WHERE sales_year &lt;= 2025
+GROUP BY product_category
+ORDER BY number_of_transactions DESC;
+
+-- Average spend is almost the same across different product categories.
+-- Home dominates at 4650 transactions, almost half of all transactions 
+-- and more than twice as many as Accessories.
+-- Footwear and Womenswear saw the smallest number of sales with under 1,000 each.
+
+
+-- Q7. Which categories grew or shrank compared with the year before?
+SELECT sales_2024, sales_2025, product_category,
+       ROUND( 100.0 * (sales_2025 - sales_2024)/ NULLIF (sales_2024, 0), 2) as pct_change
+FROM (SELECT product_category,
+       SUM( CASE WHEN sales_year = 2024 THEN value_gbp ELSE 0 END) AS sales_2024,
+	   SUM( CASE WHEN sales_year = 2025 THEN value_gbp ELSE 0 END) AS sales_2025
+FROM sales_clean
+WHERE sales_year IN (2024, 2025)
+GROUP BY product_category) AS yearly
+ORDER BY pct_change DESC;
+
+-- Total sales grew about 8% in 2025, from £133K to £144K, 
+-- and all of that growth came from Accessories (+31.8%) and Home (+21.5%)
+-- The clothing and footwear categories all fell, with Womenswear dropping the most at -32.7%.
+
+-- Q8. Which store is number 1 most often, month by month? (CTE + DENSE_RANK)
+
+WITH sales_per_store as (
+     SELECT store_name, sales_month, sales_year,
+	       SUM(value_gbp) as total_sales,
+		   DENSE_RANK() OVER (PARTITION BY sales_year, sales_month ORDER BY SUM(value_gbp) DESC) as rank
+	 FROM sales_clean
+	 WHERE sales_year &lt;= 2025 AND store_name &lt;&gt; &#x27;Unknown&#x27;
+	 GROUP BY store_name, sales_month, sales_year
+)
+
+SELECT store_name, count(rank) as top_sales_appearance
+FROM sales_per_store
+WHERE rank = 1
+GROUP BY store_name
+ORDER BY top_sales_appearance DESC;
+
+
+-- RE-RUN with the new WHERE line and update these figures.
+-- Earlier run (without the filter, so it included 2026-27 and &#x27;Unknown&#x27;):
+-- Regent Street was the top store in 208 of 223 monthly rankings (93%),
+-- showing a consistent lead
+
+
+-- Q9. How did sales build up through 2025, and what&#x27;s the trend? (CTE + running total + moving average)
+
+WITH monthly AS (
+    SELECT sales_month, SUM(value_gbp) AS sales
+    FROM sales_clean
+    WHERE sales_year = 2025
+    GROUP BY sales_month
+)
+SELECT sales_month,
+       sales,
+       SUM(sales) OVER (ORDER BY sales_month) AS running_total,
+       ROUND(AVG(sales) OVER (ORDER BY sales_month
+                              ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS moving_avg_3m
+FROM monthly
+ORDER BY sales_month;
+
+-- Sales in 2025 built steadily to £143.5K, 
+-- and the 3-month average rose from £10.6K in January to around £12.8K by August, 
+-- before dips in September and December pulled it back slightly
+-- August was the best month (£14.1K) and December the weakest (£9.9K).
+
+/* End of script */
+</code></pre>
+        </details>
+      </div>
+
+      <div class="case-block">
+        <p class="case-label">Key Business Insights &amp; Impact</p>
+        <ul class="case-list">
+          <li><b>Growth in 2025:</b> sales rose 7.8% to £143.5K (from £133.1K), driven by more transactions (597 vs 543), while average spend per transaction dipped from £245.15 to £240.39.</li>
+          <li><b>One store dominates:</b> Regent Street brings in 40.4% of all sales from 2006 to 2025, twice as much as Oxford Street (20.1%). The other three stores bring in 10% to 16% each, and Regent Street is the top store in more than nine months out of ten.</li>
+          <li><b>Volume, not basket size:</b> average spend is £249 to £256 in every store and £250 to £253 in every category. Regent Street’s lead comes from 4,070 transactions, twice Oxford Street and four times Carnaby Street.</li>
+          <li><b>Store growth:</b> every store grew in 2025, led by City of London, while Regent Street grew the least.</li>
+          <li><b>Category mix:</b> Home makes up 4,650 transactions, almost half of the total. Accessories (+31.8%) and Home (+21.5%) produced all of the 2025 growth, while Womenswear (−32.7%), Footwear (−13.6%) and Menswear (−11.8%) fell.</li>
+          <li><b>2025 trend:</b> the 3-month moving average rose from £10.6K in January to about £12.8K by August. August was the best month (£14.1K) and December the weakest (£9.9K).</li>
+        </ul>
+      </div>
+
+      <div class="case-block after-figs">
+        <p class="case-label">Recommendations</p>
+        <ol class="recs">
+          <li><b>Raise basket size at Regent Street.</b> It has the most transactions but grew the least, so cross-selling Home and Accessories there would lift sales without needing more footfall.</li>
+          <li><b>Recover Womenswear.</b> It fell 32.7% in 2025, the biggest drop of any category.</li>
+          <li><b>Protect Home and build on Accessories.</b> Together they produced all of the 2025 growth and pair naturally for cross-selling.</li>
+          <li><b>Check December before acting on it.</b> A December low is unusual for retail, so confirm the month’s data is complete first.</li>
+          <li><b>Fix data capture at the source.</b> Make store name mandatory at the till, add customer 500 to the customer table, and block future dates on entry.</li>
+        </ol>
+      </div>
+
+      <div class="case-block">
+        <p class="case-label">Data Quality &amp; Limitations</p>
+        <ul class="case-list">
+          <li><b>Gap in the data:</b> there are no transactions from mid-2022 to the end of 2023, so year-on-year growth compares 2025 with 2024 only.</li>
+          <li><b>Rows kept, not deleted:</b> the 4 future-dated rows and 7 blank-store rows stay in the clean table, so totals can always be reconciled with the raw data.</li>
+          <li><b>Figures differ slightly from the Power BI dashboard,</b> which used a separate Power Query cleaning of the same data (for example £143.51K vs £143.43K for 2025).</li>
+          <li><b>Data not published:</b> the SQL script is shared on GitHub, but the source files are not.</li>
+        </ul>
+      </div>
+  </article>
+    <nav class="pager" aria-label="More projects">
+      <a class="prev" href="retail-sales.html"><small>← Previous project</small>Retail Sales Performance Dashboard — Multi-Store Retailer</a>
+      <a class="next" href="2market.html"><small>Next project →</small>Customer Behaviour &amp; Market Segmentation — 2Market</a>
+    </nav>
+  <footer>
+    <span>Lan Ngoc Mau — Data Analytics Portfolio</span>
+    <a href="index.html#projects" style="color:var(--accent);text-decoration:none">Back to all projects ↑</a>
+  </footer>
+</div>
+</body>
+</html>
