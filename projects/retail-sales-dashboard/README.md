@@ -1,6 +1,6 @@
 # Retail Sales Performance Dashboard
 
-**Tools:** Power BI, Power Query, DAX
+**Tools:** SQL, Power BI, Power Query, DAX
 **Case study:** [lanngoc94.github.io/retail-sales.html](https://lanngoc94.github.io/retail-sales.html)
 
 ## Business question
