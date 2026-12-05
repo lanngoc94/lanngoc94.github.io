@@ -63,7 +63,7 @@ After cleaning, the clean table has the same 10,000 rows and the same total valu
 
 ## Data
 
-The source CSV files are not included in this repository.
+Retail Dataset: four CSV files (stores, products, customers, transactions). The source files are not included in this repository yet.
 
 ---
 Independent project. Lan Ngoc Mau · [Portfolio](https://lanngoc94.github.io) · [LinkedIn](https://www.linkedin.com/in/lan-ngoc-mau-a2000316b/)
