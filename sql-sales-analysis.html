@@ -356,7 +356,7 @@
       <div class="fact"><span class="fact-label">Tools used</span><div class="stack"><span>SQL</span><span>PostgreSQL</span><span>pgAdmin</span></div></div>
       <div class="fact"><span class="fact-label">Dataset</span><p class="fact-data"><b>Retail Dataset:</b> <b>10,000 sales transactions</b> across 4 related tables: <b>5 London stores</b>, 50 products in <b>5 categories</b> and 20 customers. Analysis covers 2006 to 2025.</p></div>
     </div>
-    <p class="repo-link"><a class="btn" href="https://github.com/lanngoc94/lanngoc94.github.io/tree/main/projects/sql-sales-analysis" target="_blank" rel="noopener noreferrer">View SQL script on GitHub ↗</a></p>
+    <p class="repo-link"><a class="btn" href="https://github.com/lanngoc94/lanngoc94.github.io/tree/main/projects/sql-sales-analysis" target="_blank" rel="noopener noreferrer">View SQL script and data on GitHub ↗</a></p>
     <div class="kpis case-kpis"><div class="kpi"><div class="kpi-val">10,000</div><div class="kpi-lbl">rows cleaned, 0 lost</div></div><div class="kpi"><div class="kpi-val">40.4%</div><div class="kpi-lbl">of all sales from Regent Street</div></div><div class="kpi"><div class="kpi-val">~£250</div><div class="kpi-lbl">average spend in every store</div></div><div class="kpi"><div class="kpi-val">+7.8%</div><div class="kpi-lbl">sales growth, 2025 vs 2024</div></div></div>
     <p class="takeaway"><span class="tk-label">Key takeaway</span>Regent Street brings in 40.4% of all sales and is the top store in more than nine months out of ten. But customers spend about £250 per transaction in every store and every category, so the gap between stores comes from how many transactions they make, not how much people spend.</p>
   </header>
@@ -737,7 +737,7 @@ ORDER BY sales_month;
         <p class="case-label">Key Business Insights &amp; Impact</p>
         <ul class="case-list">
           <li><b>Growth in 2025:</b> sales rose 7.8% to £143.5K (from £133.1K), driven by more transactions (597 vs 543), while average spend per transaction dipped from £245.15 to £240.39.</li>
-          <li><b>One store dominates:</b> Regent Street brings in 40.4% of all sales from 2006 to 2025, twice as much as Oxford Street (20.1%). The other three stores bring in 10% to 16% each, and Regent Street is the top store in more than nine months out of ten.</li>
+          <li><b>One store dominates:</b> Regent Street brings in 40.4% of all sales from 2006 to 2025, twice as much as Oxford Street (20.1%). The other three stores bring in 10% to 16% each, and Regent Street is the top store in 207 of the 221 months with data (94%).</li>
           <li><b>Volume, not basket size:</b> average spend is £249 to £256 in every store and £250 to £253 in every category. Regent Street’s lead comes from 4,070 transactions, twice Oxford Street and four times Carnaby Street.</li>
           <li><b>Store growth:</b> every store grew in 2025, led by City of London, while Regent Street grew the least.</li>
           <li><b>Category mix:</b> Home makes up 4,650 transactions, almost half of the total. Accessories (+31.8%) and Home (+21.5%) produced all of the 2025 growth, while Womenswear (−32.7%), Footwear (−13.6%) and Menswear (−11.8%) fell.</li>
@@ -759,10 +759,10 @@ ORDER BY sales_month;
       <div class="case-block">
         <p class="case-label">Data Quality &amp; Limitations</p>
         <ul class="case-list">
-          <li><b>Gap in the data:</b> there are no transactions from mid-2022 to the end of 2023, so year-on-year growth compares 2025 with 2024 only.</li>
+          <li><b>Gap in the data:</b> there are no transactions from June 2022 to December 2023, so year-on-year growth compares 2025 with 2024 only.</li>
           <li><b>Rows kept, not deleted:</b> the 4 future-dated rows and 7 blank-store rows stay in the clean table, so totals can always be reconciled with the raw data.</li>
           <li><b>Figures differ slightly from the Power BI dashboard,</b> which used a separate Power Query cleaning of the same data (for example £143.51K vs £143.43K for 2025).</li>
-          <li><b>Data not published:</b> the SQL script is shared on GitHub, but the source files are not.</li>
+          <li><b>Reproducible:</b> the four Retail Dataset CSV files and the full SQL script are on GitHub, so anyone can rerun the analysis.</li>
         </ul>
       </div>
   </article>

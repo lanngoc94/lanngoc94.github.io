@@ -279,10 +279,8 @@ GROUP BY store_name
 ORDER BY top_sales_appearance DESC;
 
 
--- RE-RUN with the new WHERE line and update these figures.
--- Earlier run (without the filter, so it included 2026-27 and 'Unknown'):
--- Regent Street was the top store in 208 of 223 monthly rankings (93%),
--- showing a consistent lead
+-- Regent Street was the top store in 207 of the 221 months with data (94%),
+-- showing a consistent lead rather than a few standout months.
 
 
 -- Q9. How did sales build up through 2025, and what's the trend? (CTE + running total + moving average)

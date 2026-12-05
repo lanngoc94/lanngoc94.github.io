@@ -25,7 +25,7 @@ After cleaning, the clean table has the same 10,000 rows and the same total valu
 ## Key findings
 
 - **Growth in 2025:** sales rose 7.8% to £143.5K (from £133.1K), driven by more transactions (597 vs 543), while average spend per transaction dipped from £245.15 to £240.39.
-- **One store dominates:** Regent Street brings in 40.4% of all sales from 2006 to 2025, twice as much as Oxford Street (20.1%), and is the top store in more than nine months out of ten.
+- **One store dominates:** Regent Street brings in 40.4% of all sales from 2006 to 2025, twice as much as Oxford Street (20.1%), and is the top store in 207 of the 221 months with data (94%).
 - **Volume, not basket size:** average spend is £249 to £256 in every store and £250 to £253 in every category, so the gap between stores comes from how many transactions they make.
 - **Category mix:** Home makes up 4,650 transactions, almost half of the total. Accessories (+31.8%) and Home (+21.5%) produced all of the 2025 growth, while Womenswear (−32.7%), Footwear (−13.6%) and Menswear (−11.8%) fell.
 - **2025 trend:** the 3-month moving average rose from £10.6K in January to about £12.8K by August. August was the best month (£14.1K) and December the weakest (£9.9K).
@@ -51,7 +51,7 @@ After cleaning, the clean table has the same 10,000 rows and the same total valu
 
 ## Limitations
 
-- No transactions from mid-2022 to the end of 2023, so year-on-year growth compares 2025 with 2024 only.
+- No transactions from June 2022 to December 2023, so year-on-year growth compares 2025 with 2024 only.
 - Figures differ slightly from the Power BI dashboard, which used a separate Power Query cleaning of the same data.
 
 ## Files
@@ -60,10 +60,11 @@ After cleaning, the clean table has the same 10,000 rows and the same total valu
 |---|---|
 | `sales_performance.sql` | Full script: tables, import checks, cleaning, validation and 9 business questions, with findings as comments |
 | `images/store-share-query.png` | Example query and result |
+| `data/*.csv` | Retail Dataset: stores (5), products (50), customers (20), transactions (10,000) |
 
 ## Data
 
-Retail Dataset: four CSV files (stores, products, customers, transactions). The source files are not included in this repository yet.
+Retail Dataset: four CSV files in [`data/`](data) (stores, products, customers and transactions). To rerun, create the tables in Step 1 of the script and import each file in pgAdmin (Import/Export Data, Header on).
 
 ---
 Independent project. Lan Ngoc Mau · [Portfolio](https://lanngoc94.github.io) · [LinkedIn](https://www.linkedin.com/in/lan-ngoc-mau-a2000316b/)
