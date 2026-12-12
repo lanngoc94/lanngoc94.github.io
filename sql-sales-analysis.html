@@ -344,6 +344,11 @@
   .cta-box{margin-top:32px; padding:20px 22px; border:1px solid var(--accent); border-radius:10px; background:var(--accent-soft);}
   .cta-box p{margin:0 0 12px; font-size:15.5px; color:var(--ink);}
   .cta-box .cta-row{margin-top:0;}
+  .reflection{margin-top:18px; padding:14px 18px; border-left:3px solid var(--warm); background:var(--warm-soft); border-radius:0 8px 8px 0;}
+  .reflection .case-label{margin-bottom:8px;}
+  .reflection ul{margin:0; padding-left:18px;}
+  .reflection li{margin-bottom:6px; font-size:14.5px; color:var(--ink-soft);}
+  .reflection li b{color:var(--ink);}
 </style>
 </head>
 <body>
@@ -456,6 +461,14 @@ ORDER BY months_at_number_1 DESC;</code></pre>
         </ul>
       </div>
 
+      <div class="case-block reflection">
+        <p class="case-label">Reflection</p>
+        <ul>
+          <li><b>What I learned:</b> keeping every row and reconciling totals made the cleaned data easy to trust.</li>
+          <li><b>What I&rsquo;d do differently:</b> record each cleaning decision in a short data dictionary as I go.</li>
+          <li><b>How I&rsquo;ll use it:</b> I would apply the same audit trail to any reporting dataset I build at work.</li>
+        </ul>
+      </div>
       <div class="case-block">
         <p class="case-label">Full SQL Script</p>
         <details class="full-script" id="sql-script" open style="scroll-margin-top:20px">

@@ -344,6 +344,11 @@
   .cta-box{margin-top:32px; padding:20px 22px; border:1px solid var(--accent); border-radius:10px; background:var(--accent-soft);}
   .cta-box p{margin:0 0 12px; font-size:15.5px; color:var(--ink);}
   .cta-box .cta-row{margin-top:0;}
+  .reflection{margin-top:18px; padding:14px 18px; border-left:3px solid var(--warm); background:var(--warm-soft); border-radius:0 8px 8px 0;}
+  .reflection .case-label{margin-bottom:8px;}
+  .reflection ul{margin:0; padding-left:18px;}
+  .reflection li{margin-bottom:6px; font-size:14.5px; color:var(--ink-soft);}
+  .reflection li b{color:var(--ink);}
 </style>
 </head>
 <body>
@@ -420,6 +425,14 @@
           <li><b>Check December before planning around it.</b> December 2025 was the weakest month of the year (&pound;9.9K), so confirm the data is complete before acting on it.</li>
           <li><b>Fix data capture at the source.</b> Make store name mandatory at the till, add the missing customer to the customer table, and block future dates on entry.</li>
         </ol>
+      </div>
+      <div class="case-block reflection">
+        <p class="case-label">Reflection</p>
+        <ul>
+          <li><b>What I learned:</b> a dashboard can tell a convincing but wrong story. The apparent drop in 2022 sales was 19 months of missing data, which I only found by counting transactions by month.</li>
+          <li><b>What I&rsquo;d do differently:</b> build a completeness check, transactions per month, into the report itself so users can see gaps without asking.</li>
+          <li><b>How I&rsquo;ll use it:</b> I would add the same completeness check to any recurring report I build, so a data gap is never mistaken for a business change.</li>
+        </ul>
       </div>
   </article>
     <aside class="cta-box">

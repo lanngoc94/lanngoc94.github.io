@@ -343,6 +343,11 @@
   .cta-box{margin-top:32px; padding:20px 22px; border:1px solid var(--accent); border-radius:10px; background:var(--accent-soft);}
   .cta-box p{margin:0 0 12px; font-size:15.5px; color:var(--ink);}
   .cta-box .cta-row{margin-top:0;}
+  .reflection{margin-top:18px; padding:14px 18px; border-left:3px solid var(--warm); background:var(--warm-soft); border-radius:0 8px 8px 0;}
+  .reflection .case-label{margin-bottom:8px;}
+  .reflection ul{margin:0; padding-left:18px;}
+  .reflection li{margin-bottom:6px; font-size:14.5px; color:var(--ink-soft);}
+  .reflection li b{color:var(--ink);}
 </style>
 </head>
 <body>
@@ -421,6 +426,14 @@
         <ul class="case-list">
           <li><b>Reconstructed from raw exports:</b> the data came as raw, multi-source travel agency exports that had to be cleaned in Python and rebuilt into trip-level records before any analysis.</li>
           <li><b>Savings are estimates:</b> the CO2 savings for rail shifts and layover changes are modelled from past trips, and depend on those routings being bookable.</li>
+        </ul>
+      </div>
+      <div class="case-block reflection">
+        <p class="case-label">Reflection</p>
+        <ul>
+          <li><b>What I learned:</b> the most useful finding was one specific change, a different layover on one route, not a broad policy. Stakeholders can act on that straight away.</li>
+          <li><b>What I&rsquo;d do differently:</b> agree shared definitions for trips and fees with the group at the start, since rebuilding trip-level records from raw exports took the most time, and show modelled savings as a range.</li>
+          <li><b>How I&rsquo;ll use it:</b> when I present findings, I lead with one concrete, costed change and state the assumptions behind it.</li>
         </ul>
       </div>
   </article>
