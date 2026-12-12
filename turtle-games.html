@@ -359,6 +359,7 @@
   .reflection ul{margin:0; padding-left:18px;}
   .reflection li{margin-bottom:6px; font-size:14.5px; color:var(--ink-soft);}
   .reflection li b{color:var(--ink);}
+  .case-label .sec-n{display:inline-block; margin-right:8px; padding:1px 6px; border-radius:4px; background:var(--warm-soft); color:var(--warm); font-variant-numeric:tabular-nums;}
 </style>
 </head>
 <body>
@@ -381,11 +382,11 @@
   <article class="project case-page">
       <div class="core-q"><span class="tk-label">Core question</span>What drives customers&rsquo; loyalty points, which customer groups should marketing target, and what do reviews say Turtle Games needs to fix?</div>
       <div class="case-block">
-        <p class="case-label">Business Context &amp; Problem</p>
+        <p class="case-label"><span class="sec-n">01</span>Business Context &amp; Problem</p>
         <p class="desc">Analysed Turtle Games&rsquo; customer data to explain and predict how customers build up loyalty points, split the customer base into groups marketing can act on, and understand what customers say in their reviews, to inform product and marketing decisions.</p>
       </div>
       <div class="case-block">
-        <p class="case-label">Technical Execution &amp; Tools Used</p>
+        <p class="case-label"><span class="sec-n">02</span>Technical Execution &amp; Tools Used</p>
         <ul class="case-list">
           <li><b>Python &amp; R &mdash;</b> multiple linear regression on Customer Score and Annual Income to explain loyalty points, with the final model built in R, Turtle Games&rsquo; preferred language.</li>
           <li><b>scikit-learn &mdash;</b> Decision Tree Regressor on the same features, scored by R&sup2; on a 30% hold-out test set, and K-Means clustering with k=5 chosen by the Elbow and Silhouette methods.</li>
@@ -393,14 +394,15 @@
         </ul>
       </div>
       <div class="case-block">
-        <p class="case-label">Key Insights</p>
+        <p class="case-label"><span class="sec-n">03</span>Key Insights</p>
         <h3 class="insight-theme">Top 5 of 17 findings</h3>
         <ul class="case-list">
-          <li><b>Better together:</b> on their own, customer score explains 45% of the variance and income 38%. Together they explain 83% (R&sup2; 0.827). Adding education, gender and age only lifts this to 0.844.</li>
-          <li><b>High scorers earn 2.5x:</b> the tree&rsquo;s first split is a customer score of 67. Customers above it average 2,767 points against 1,081 below, about 2.5x. Those who also earn over &pound;74k average around 4,849 points, the most valuable group.</li>
-          <li><b>A disengaged high earner group:</b> 330 customers earn &pound;55k&ndash;&pound;105k+ but score only 1&ndash;40, spending power the loyalty programme is not reaching.</li>
-          <li><b>What customers like:</b> value for money is the biggest positive driver, followed by gifts that landed well, fun, educational or therapeutic use, and products that suit the stated age.</li>
-          <li><b>What customers dislike:</b> complicated instructions, products that do not suit the advertised age, poor value, defects such as incomplete kits, and &ldquo;boring&rdquo; or &ldquo;disappointed&rdquo; verdicts. Material quality and unmet expectations are the biggest negative drivers.</li>
+          <li><b>Better together:</b> score and income explain 83% of loyalty points (R&sup2; 0.827).</li>
+          <li><b>High scorers:</b> customers scoring over 67 earn 2.5x the points (2,767 vs 1,081).</li>
+          <li><b>Top group:</b> high scorers earning over &pound;74k average about 4,849 points.</li>
+          <li><b>Untapped:</b> 330 high earners (&pound;55k+) score only 1&ndash;40.</li>
+          <li><b>Likes:</b> value for money is the biggest positive review driver.</li>
+          <li><b>Dislikes:</b> complicated instructions and poor value lead the complaints.</li>
         </ul>
         <details class="more-insights">
           <summary><span class="when-closed">See all insights (12 more)</span><span class="when-open">Hide extra insights</span></summary>
@@ -445,6 +447,19 @@
         </tbody>
       </table>
       
+      <div class="case-block after-figs">
+        <p class="case-label"><span class="sec-n">04</span>Recommendations</p>
+        <ol class="recs">
+          <li><b>Focus loyalty rewards on high-engagement customers.</b> Customers scoring above 67 earn about 2.5x the points of the rest, so raising customer score is the strongest lever the programme has.</li>
+          <li><b>Move customers out of the 0&ndash;2,000 points tier.</b> A noticeable share of customers in every segment sits in this low tier, including some on incomes above &pound;60k, and review feedback can show what would move them up.</li>
+          <li><b>Re-engage the well-paid but disengaged segment.</b> 330 customers earn &pound;55k&ndash;&pound;105k+ but score only 1&ndash;40, so they have spending power the programme is not capturing.</li>
+          <li><b>Use the regression for mid-tier forecasting only.</b> It predicts typical customers well but goes negative near zero points and underestimates customers above about 4,000 points.</li>
+          <li><b>Highlight educational and therapeutic value.</b> Reviewers who mentioned educational or therapeutic use were consistently positive, so positioning products that way could attract a wider, more engaged audience.</li>
+          <li><b>Improve product instructions.</b> &ldquo;Complicated instructions&rdquo; was one of the most common complaints, and visual step-by-step guides, ideally with images or video links, would address it.</li>
+          <li><b>Review age-range labelling.</b> Several reviewers said products did not suit the advertised age, a direct cause of disappointment and returns.</li>
+          <li><b>Tighten quality checks before shipping.</b> Incomplete kits and mismatched parts appear in the most negative reviews, so pre-shipment checks would directly cut 1-star reviews.</li>
+        </ol>
+      </div>
       <figure class="dashboard-shot">
         <img src="fig05.png" alt="Scatter plot of predicted versus actual loyalty points from the linear regression model, showing negative predictions at the low end and underestimation at the high end" loading="lazy">
         <figcaption>The linear model's blind spots: predictions turn negative near zero and fall short of actual points beyond ~4,000 loyalty points &mdash; the gap the Decision Tree closed.</figcaption>
@@ -516,20 +531,7 @@ survey3['review_vader_label'] = survey3['review_vader_compound'].apply(get_vader
 # -&gt; reviews: 1,741 positive (88.8%), 129 negative (6.6%), 91 neutral</code></pre>
       </div>
       <div class="case-block after-figs">
-        <p class="case-label">Recommendations</p>
-        <ol class="recs">
-          <li><b>Focus loyalty rewards on high-engagement customers.</b> Customers scoring above 67 earn about 2.5x the points of the rest, so raising customer score is the strongest lever the programme has.</li>
-          <li><b>Move customers out of the 0&ndash;2,000 points tier.</b> A noticeable share of customers in every segment sits in this low tier, including some on incomes above &pound;60k, and review feedback can show what would move them up.</li>
-          <li><b>Re-engage the well-paid but disengaged segment.</b> 330 customers earn &pound;55k&ndash;&pound;105k+ but score only 1&ndash;40, so they have spending power the programme is not capturing.</li>
-          <li><b>Use the regression for mid-tier forecasting only.</b> It predicts typical customers well but goes negative near zero points and underestimates customers above about 4,000 points.</li>
-          <li><b>Highlight educational and therapeutic value.</b> Reviewers who mentioned educational or therapeutic use were consistently positive, so positioning products that way could attract a wider, more engaged audience.</li>
-          <li><b>Improve product instructions.</b> &ldquo;Complicated instructions&rdquo; was one of the most common complaints, and visual step-by-step guides, ideally with images or video links, would address it.</li>
-          <li><b>Review age-range labelling.</b> Several reviewers said products did not suit the advertised age, a direct cause of disappointment and returns.</li>
-          <li><b>Tighten quality checks before shipping.</b> Incomplete kits and mismatched parts appear in the most negative reviews, so pre-shipment checks would directly cut 1-star reviews.</li>
-        </ol>
-      </div>
-      <div class="case-block after-figs">
-        <p class="case-label">Data Quality &amp; Limitations</p>
+        <p class="case-label"><span class="sec-n">05</span>Data Quality &amp; Limitations</p>
         <ul class="case-list">
           <li><b>Prepared before modelling:</b> checked for missing values, and for the NLP work lower-cased the text, removed punctuation and dropped duplicate reviews.</li>
           <li><b>Linear model blind spots:</b> it predicts negative points near zero and underestimates customers above about 4,000 points. Its RMSE of about 534 points against a mean of about 1,578 means roughly a third average error per customer.</li>
@@ -540,7 +542,7 @@ survey3['review_vader_label'] = survey3['review_vader_compound'].apply(get_vader
         </ul>
       </div>
       <div class="case-block reflection">
-        <p class="case-label">Reflection</p>
+        <p class="case-label"><span class="sec-n">06</span>Reflection</p>
         <ul>
           <li><b>What I learned:</b> a chart title should state the message, not describe the chart. &ldquo;Group 3 gives the best return on investment&rdquo; is more useful to stakeholders than &ldquo;Customer segments by income and score&rdquo;, and naming clusters such as &ldquo;High Spenders&rdquo; instead of &ldquo;Cluster 0&ndash;4&rdquo; makes the segments usable for non-technical readers.</li>
           <li><b>What I&rsquo;d do differently:</b> pull the regression coefficients from <code>model.params</code> instead of hardcoding them, cross-validate the decision tree before reporting its 0.977 R&sup2;, and link each customer segment to its review sentiment so every group has a clear KPI.</li>

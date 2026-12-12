@@ -358,6 +358,7 @@
   .reflection ul{margin:0; padding-left:18px;}
   .reflection li{margin-bottom:6px; font-size:14.5px; color:var(--ink-soft);}
   .reflection li b{color:var(--ink);}
+  .case-label .sec-n{display:inline-block; margin-right:8px; padding:1px 6px; border-radius:4px; background:var(--warm-soft); color:var(--warm); font-variant-numeric:tabular-nums;}
 </style>
 </head>
 <body>
@@ -380,11 +381,11 @@
   <article class="project case-page">
       <div class="core-q"><span class="tk-label">Core question</span>Did NHS BOB ICB&rsquo;s 23.4% drop in appointments come from patients needing less care, or from less capacity to see them, and does it need more staff?</div>
       <div class="case-block">
-        <p class="case-label">Business Context &amp; Problem</p>
+        <p class="case-label"><span class="sec-n">01</span>Business Context &amp; Problem</p>
         <p class="desc">Analysed NHS England&rsquo;s national appointment data (Aug 2021&ndash;Jun 2022) to find out why NHS Buckinghamshire, Oxfordshire and Berkshire West (BOB) ICB saw a 23.4% drop in appointments between November 2021 and April 2022, and whether the answer was more staff or a different way of working.</p>
       </div>
       <div class="case-block">
-        <p class="case-label">Technical Execution &amp; Tools Used</p>
+        <p class="case-label"><span class="sec-n">02</span>Technical Execution &amp; Tools Used</p>
         <ul class="case-list">
           <li><b>Python (pandas) &mdash;</b> loaded and sense-checked three NHS datasets (appointment durations, regional appointments and national categories), then aggregated and benchmarked BOB ICB against the ten highest-volume ICBs and the national average per 1,000 registered patients.</li>
           <li><b>matplotlib &amp; seaborn &mdash;</b> benchmark dumbbell chart, staff-type trend lines, and waiting-time mix over time.</li>
@@ -392,14 +393,14 @@
         </ul>
       </div>
       <div class="case-block">
-        <p class="case-label">Key Insights</p>
+        <p class="case-label"><span class="sec-n">03</span>Key Insights</p>
         <h3 class="insight-theme">Top 5 of 21 findings</h3>
         <ul class="case-list">
-          <li><b>Steepest decline:</b> BOB ICB&rsquo;s 23.4% drop from November 2021 to April 2022 was the largest among the ten highest-volume ICBs, about 3 points worse than peers, whose drops averaged around 20%.</li>
-          <li><b>Where the drop happened:</b> same-day telephone appointments fell from about 210K to 180K, same-day face-to-face from 165K to 140K, and appointments booked 2&ndash;7 days ahead fell by around 30%.</li>
-          <li><b>Staff capacity fell together:</b> GP appointments fell 22.8% and Other Practice Staff 25.2% between November and April, while their share of the total barely moved, so patient behaviour did not change.</li>
-          <li><b>Cuts may not have been needed:</b> national appointments rose again in May 2022, so reducing capacity may not suit demand over the longer term.</li>
-          <li><b>Planned procedures sit in six ICBs:</b> the top 6 ICBs account for 80% of Planned Clinical Procedures nationally, so a policy change there would be felt across England.</li>
+          <li><b>Steepest decline:</b> BOB ICB appointments fell 23.4%, about 3 points worse than peers.</li>
+          <li><b>Short-notice hit:</b> same-day appointments fell about 15%; 2&ndash;7 day bookings about 30%.</li>
+          <li><b>Staff, not patients:</b> GP appointments fell 22.8% and other staff 25.2%, with shares unchanged.</li>
+          <li><b>Demand returned:</b> national appointments rose again in May 2022.</li>
+          <li><b>Concentration:</b> six ICBs hold 80% of Planned Clinical Procedures nationally.</li>
         </ul>
         <details class="more-insights">
           <summary><span class="when-closed">See all insights (16 more)</span><span class="when-open">Hide extra insights</span></summary>
@@ -438,6 +439,19 @@
         </details>
       </div>
       
+      <div class="case-block after-figs">
+        <p class="case-label"><span class="sec-n">04</span>Recommendations</p>
+        <ol class="recs">
+          <li><b>Make better use of existing capacity before hiring.</b> GP and other practice staff appointments fell together while the patient mix stayed flat, so the gap is in capacity used, not in demand.</li>
+          <li><b>Start with the booking system.</b> Same-day bookings held at about 46% of the total every month, which shows a reactive system by design and the natural place to redesign.</li>
+          <li><b>Set a target to close the gap to the national average.</b> BOB ICB would need roughly 237 more appointments per 1,000 patients to match England, a clear and trackable goal.</li>
+          <li><b>Clean up &ldquo;Unmapped&rdquo; and &ldquo;Inconsistent Mapping&rdquo; records.</b> Appointments that are not classified properly hide where capacity goes and make the ICB harder to compare with its peers.</li>
+          <li><b>Send automated appointment reminders.</b> Reminders are a low-cost way to cut non-attendance and get more out of appointments that already exist.</li>
+          <li><b>Benchmark against similar-sized peers.</b> E54000051 and E54000052 had similar capacity to BOB ICB in November but lost less of the national share by April, so they are the first places to compare working practices.</li>
+          <li><b>Check the low share of Planned Clinics.</b> BOB ICB records 4.83% of appointments as Planned Clinics against 9.46% nationally, and more Planned Clinical Procedures (12.31% vs 8.68%), which may be a recording difference rather than a service one.</li>
+          <li><b>Move to longer, more flexible contracts.</b> The drop came across almost all ICBs after the financial year ended, so planning capacity on longer, flexible contracts rather than short fixed-term ones would be more sustainable.</li>
+        </ol>
+      </div>
       <figure class="dashboard-shot">
         <img src="fig02.png" alt="Dumbbell chart comparing average daily appointments in November 2021 versus April 2022 across the top 10 NHS ICBs by volume, with NHS BOB ICB (E54000044) showing the steepest decline at -23.4%" loading="lazy">
         <figcaption>Benchmarked against the other 9 highest-volume ICBs: peers dropped 16&ndash;22% over the same period &mdash; BOB ICB (E54000044, bottom) fell furthest at -23.4%.</figcaption>
@@ -498,20 +512,7 @@ gap_pct = round((bob_rate - national_rate) / national_rate * 100, 1)
 # -&gt; BOB ICB records 4.6% fewer appointments per registered patient than the national average</code></pre>
       </div>
       <div class="case-block after-figs">
-        <p class="case-label">Recommendations</p>
-        <ol class="recs">
-          <li><b>Make better use of existing capacity before hiring.</b> GP and other practice staff appointments fell together while the patient mix stayed flat, so the gap is in capacity used, not in demand.</li>
-          <li><b>Start with the booking system.</b> Same-day bookings held at about 46% of the total every month, which shows a reactive system by design and the natural place to redesign.</li>
-          <li><b>Set a target to close the gap to the national average.</b> BOB ICB would need roughly 237 more appointments per 1,000 patients to match England, a clear and trackable goal.</li>
-          <li><b>Clean up &ldquo;Unmapped&rdquo; and &ldquo;Inconsistent Mapping&rdquo; records.</b> Appointments that are not classified properly hide where capacity goes and make the ICB harder to compare with its peers.</li>
-          <li><b>Send automated appointment reminders.</b> Reminders are a low-cost way to cut non-attendance and get more out of appointments that already exist.</li>
-          <li><b>Benchmark against similar-sized peers.</b> E54000051 and E54000052 had similar capacity to BOB ICB in November but lost less of the national share by April, so they are the first places to compare working practices.</li>
-          <li><b>Check the low share of Planned Clinics.</b> BOB ICB records 4.83% of appointments as Planned Clinics against 9.46% nationally, and more Planned Clinical Procedures (12.31% vs 8.68%), which may be a recording difference rather than a service one.</li>
-          <li><b>Move to longer, more flexible contracts.</b> The drop came across almost all ICBs after the financial year ended, so planning capacity on longer, flexible contracts rather than short fixed-term ones would be more sustainable.</li>
-        </ol>
-      </div>
-      <div class="case-block after-figs">
-        <p class="case-label">Data Quality &amp; Limitations</p>
+        <p class="case-label"><span class="sec-n">05</span>Data Quality &amp; Limitations</p>
         <ul class="case-list">
           <li><b>Sense-checked first:</b> all three datasets were checked for missing values and data types, and North West London&rsquo;s 31% share of Planned Clinics was validated against registered patients rather than dismissed as duplicates.</li>
           <li><b>Unclassified records:</b> a noticeable share of appointments sits under the &ldquo;Unmapped&rdquo; service setting, which limits how precisely capacity can be attributed.</li>
@@ -522,7 +523,7 @@ gap_pct = round((bob_rate - national_rate) / national_rate * 100, 1)
         </ul>
       </div>
       <div class="case-block reflection">
-        <p class="case-label">Reflection</p>
+        <p class="case-label"><span class="sec-n">06</span>Reflection</p>
         <ul>
           <li><b>What I learned:</b> one assumption can change a conclusion. Dividing monthly appointments by 30 calendar days rather than about 22 working days decides whether BOB ICB&rsquo;s capacity loss looks manageable or significant, so I need to state assumptions like this up front.</li>
           <li><b>What I&rsquo;d do differently:</b> show what share of appointments are unmapped, annotate the December 2021 to January 2022 Covid and winter peak on the charts, and give each recommendation a target, timeline and success measure linked to the evidence, for example an SMS reminder pilot aiming to cut missed appointments by 5% in six months.</li>

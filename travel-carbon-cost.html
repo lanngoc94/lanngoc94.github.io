@@ -348,6 +348,7 @@
   .reflection ul{margin:0; padding-left:18px;}
   .reflection li{margin-bottom:6px; font-size:14.5px; color:var(--ink-soft);}
   .reflection li b{color:var(--ink);}
+  .case-label .sec-n{display:inline-block; margin-right:8px; padding:1px 6px; border-radius:4px; background:var(--warm-soft); color:var(--warm); font-variant-numeric:tabular-nums;}
 </style>
 </head>
 <body>
@@ -370,18 +371,18 @@
       <div class="core-q"><span class="tk-label">Core question</span>Where are the travel budget and carbon emissions going, and which changes would cut both without a new travel policy?</div>
       
       <div class="case-block">
-        <p class="case-label">Business Context &amp; Problem</p>
+        <p class="case-label"><span class="sec-n">01</span>Business Context &amp; Problem</p>
         <p class="desc">An international humanitarian organisation's travel data sat in raw, multi-source travel agency exports, making it hard to see total spend, carbon impact, and avoidable costs in one place. The goal was to build a single view the team could use to act on route optimisation, fee reduction, and carbon emissions management together.</p>
       </div>
       <div class="case-block">
-        <p class="case-label">Technical Execution &amp; Tools Used</p>
+        <p class="case-label"><span class="sec-n">02</span>Technical Execution &amp; Tools Used</p>
         <ul class="case-list">
           <li><b>Python</b> — cleaning the raw travel agency exports, reconstructing them into trip-level data, exploratory analysis and visualisations.</li>
           <li><b>Power BI</b> — interactive executive dashboard with KPI cards, route-level and journey-type breakdowns, and monthly filtering.</li>
         </ul>
       </div>
       <div class="case-block">
-        <p class="case-label">How We Worked &amp; My Contribution</p>
+        <p class="case-label"><span class="sec-n">03</span>How We Worked &amp; My Contribution</p>
         <ul class="case-list">
           <li><b>How the team worked:</b> We were a team of six, working as Polaris Analytics, a student consultancy team. We held regular calls, more often before each presentation, and within an hour of every call our team leader shared a summary and assigned tasks, so everyone knew their responsibilities. We split the work by phase: hypothesis testing and rebuilding the raw exports into trip-level data (led by our most technical member), analysis, and the group dashboard (built by a teammate with Power BI experience).</li>
           <li><b>My role:</b> I took part in forming and testing the hypotheses and cleaning the raw travel data. In the analysis phase I took on extra parts beyond my own and shared my findings with the teammates who owned them. I also pushed for the final presentation to focus on business-friendly findings, rather than spending half the time explaining how we rebuilt the data.</li>
@@ -390,13 +391,25 @@
         </ul>
       </div>
       <div class="case-block">
-        <p class="case-label">Key Business Insights &amp; Impact</p>
+        <p class="case-label"><span class="sec-n">04</span>Key Business Insights &amp; Impact</p>
         <ul class="case-list">
-          <li><b>Overall footprint:</b> &euro;18.64M in total spend, 21.37K tonnes of CO2 emissions, and 129.68M km travelled across the period tracked, with the highest-emitting routes concentrated on a handful of round trips from one European hub.</li>
-          <li><b>Carbon savings:</b> 38.43 tonnes of potential CO2 savings from shifting trips under 750km onto rail; air-only and mixed air/rail trips run 2–9x higher average emissions per trip than rail-only.</li>
-          <li><b>Cost leakage:</b> 4,365 trips exceeded the &euro;66 agency-fee cap, adding an estimated &euro;332K in fees above the cap (about &euro;76 per trip) that booking rules could recover; and 94% of ticket changes ended up fully exchanged rather than refunded — concentrating cost risk in repeat-exchange bookings.</li>
-          <li><b>Route spotlight — Kinshasa to Kigali:</b> most of the 121 trips on this route lay over in Addis Ababa; only 15 stopped in Nairobi. Choosing Nairobi as the layover airport on this one route would cut total emissions by approximately 41 tonnes of CO2.</li>
+          <li><b>Footprint:</b> &euro;18.64M spend and 21.37K tonnes of CO2 across 20,457 trips.</li>
+          <li><b>Rail switch:</b> 38.43 tonnes of CO2 saved by moving trips under 750 km to rail.</li>
+          <li><b>Fee leak:</b> &euro;332K in fees above the &euro;66 cap across 4,365 trips.</li>
+          <li><b>Exchanges:</b> 94% of ticket changes were exchanged rather than refunded.</li>
+          <li><b>One route:</b> a Nairobi layover on Kinshasa&ndash;Kigali would save about 41 tonnes of CO2.</li>
         </ul>
+      </div>
+      <div class="case-block after-figs">
+        <p class="case-label"><span class="sec-n">05</span>Recommendations</p>
+        <ol class="recs">
+          <li><b>Make the shortest routing the default on the 15 widest-gap routes.</b> Find the routes with the biggest gap between the shortest routing already flown and the typical one, and ask the travel agency to book the shorter one as standard where possible.</li>
+          <li><b>Switch the Kinshasa&ndash;Kigali layover to Nairobi.</b> Most of the 121 trips lay over in Addis Ababa; choosing Nairobi on this one route would cut about 41 tonnes of CO2.</li>
+          <li><b>Move trips under 750 km onto rail.</b> This would save an estimated 38.43 tonnes of CO2, since air and mixed air/rail trips emit 2&ndash;9x more per trip than rail-only.</li>
+          <li><b>Enforce the &euro;66 agency-fee cap.</b> 4,365 trips exceeded it, adding an estimated &euro;332K in fees above the cap that booking rules could recover.</li>
+          <li><b>Reduce repeat ticket exchanges.</b> 94% of ticket changes ended up fully exchanged rather than refunded, which concentrates cost risk in repeat-exchange bookings.</li>
+          <li><b>Track progress with one simple measure.</b> Aim for median distance on the targeted routes within 20% of the shortest already achieved, reviewed monthly in the dashboard.</li>
+        </ol>
       </div>
       <div class="live-embed">
         <div class="live-embed-head"><span><span class="live-dot"></span>Live dashboard: click, filter and explore</span><a href="https://app.powerbi.com/view?r=eyJrIjoiNDQ4YWM0OTUtNmFiZi00YTNmLTgwODMtNmFmYTRiNTk1NGY2IiwidCI6ImY4MjdhMjdkLWFjY2QtNDhjMi05YTMxLTU4MmNjODk0Y2NkNCJ9&amp;language=en-GB&amp;formatLocale=en-GB" target="_blank" rel="noopener">View interactive report ↗</a></div>
@@ -413,18 +426,7 @@
       </figure>
     
       <div class="case-block after-figs">
-        <p class="case-label">Recommendations</p>
-        <ol class="recs">
-          <li><b>Make the shortest routing the default on the 15 widest-gap routes.</b> Find the routes with the biggest gap between the shortest routing already flown and the typical one, and ask the travel agency to book the shorter one as standard where possible.</li>
-          <li><b>Switch the Kinshasa&ndash;Kigali layover to Nairobi.</b> Most of the 121 trips lay over in Addis Ababa; choosing Nairobi on this one route would cut about 41 tonnes of CO2.</li>
-          <li><b>Move trips under 750 km onto rail.</b> This would save an estimated 38.43 tonnes of CO2, since air and mixed air/rail trips emit 2&ndash;9x more per trip than rail-only.</li>
-          <li><b>Enforce the &euro;66 agency-fee cap.</b> 4,365 trips exceeded it, adding an estimated &euro;332K in fees above the cap that booking rules could recover.</li>
-          <li><b>Reduce repeat ticket exchanges.</b> 94% of ticket changes ended up fully exchanged rather than refunded, which concentrates cost risk in repeat-exchange bookings.</li>
-          <li><b>Track progress with one simple measure.</b> Aim for median distance on the targeted routes within 20% of the shortest already achieved, reviewed monthly in the dashboard.</li>
-        </ol>
-      </div>
-      <div class="case-block after-figs">
-        <p class="case-label">Data Quality &amp; Limitations</p>
+        <p class="case-label"><span class="sec-n">06</span>Data Quality &amp; Limitations</p>
         <ul class="case-list">
           <li><b>Reconstructed from raw exports:</b> the data came as raw, multi-source travel agency exports that had to be cleaned in Python and rebuilt into trip-level records before any analysis.</li>
           <li><b>Fee-cap estimate:</b> the &euro;332K is the sum of agency fees above &euro;66 on each trip. 268 of the 4,365 trips are group bookings, where fees are charged per traveller; counting the cap per traveller gives about &euro;306K.</li>
@@ -432,7 +434,7 @@
         </ul>
       </div>
       <div class="case-block reflection">
-        <p class="case-label">Reflection</p>
+        <p class="case-label"><span class="sec-n">07</span>Reflection</p>
         <ul>
           <li><b>What I learned:</b> tying every finding to a specific figure builds trust. Our marker said the summary values, diagrams and direct references to the data made our report easy to review, and acting on the feedback from the first session made the final pitch stronger.</li>
           <li><b>What I&rsquo;d do differently:</b> put less on each slide and slow down, so stakeholders can take in each point before the next one; and name the exact notebook section behind each finding, so a reviewer can go straight to the code.</li>

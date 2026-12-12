@@ -349,6 +349,7 @@
   .reflection ul{margin:0; padding-left:18px;}
   .reflection li{margin-bottom:6px; font-size:14.5px; color:var(--ink-soft);}
   .reflection li b{color:var(--ink);}
+  .case-label .sec-n{display:inline-block; margin-right:8px; padding:1px 6px; border-radius:4px; background:var(--warm-soft); color:var(--warm); font-variant-numeric:tabular-nums;}
 </style>
 </head>
 <body>
@@ -372,12 +373,12 @@
       <div class="core-q"><span class="tk-label">Core question</span>Can the raw sales data be trusted, and what really drives the differences in sales between stores and product categories?</div>
 
       <div class="case-block">
-        <p class="case-label">Business Context &amp; Problem</p>
+        <p class="case-label"><span class="sec-n">01</span>Business Context &amp; Problem</p>
         <p class="desc">A retailer with five London stores keeps its stores, products, customers and transactions in separate Excel sheets, with misspelt store names, blank values, IDs that do not match and dates in the future. I loaded the four tables into PostgreSQL, profiled and cleaned the data in SQL without deleting any rows, proved nothing was lost, and then answered nine business questions, from simple totals to rankings, running totals and moving averages. The same data feeds my <a href="retail-sales.html" style="color:var(--accent)">Retail Sales Performance Dashboard</a> in Power BI; this project rebuilds the cleaning and analysis in code.</p>
       </div>
 
       <div class="case-block">
-        <p class="case-label">Data Quality Issues Found &amp; Fixed</p>
+        <p class="case-label"><span class="sec-n">02</span>Data Quality Issues Found &amp; Fixed</p>
         <table class="segment-table">
           <thead><tr><th>Issue</th><th>Scale</th><th>How it was handled</th></tr></thead>
           <tbody>
@@ -393,7 +394,7 @@
       </div>
 
       <div class="case-block">
-        <p class="case-label">Technical Execution &amp; Tools Used</p>
+        <p class="case-label"><span class="sec-n">03</span>Technical Execution &amp; Tools Used</p>
         <ul class="case-list">
           <li><b>Profiling:</b> row counts, blank checks, duplicate checks with <code>HAVING</code>, and orphan IDs with a <code>NOT IN</code> subquery.</li>
           <li><b>Cleaning:</b> one clean table built with <code>CREATE TABLE … AS</code>, <code>CASE</code> to fix store names, <code>LEFT JOIN</code> to add product categories, and <code>TO_DATE</code> and <code>EXTRACT</code> for year and month.</li>
@@ -429,19 +430,19 @@ ORDER BY months_at_number_1 DESC;</code></pre>
       </div>
 
       <div class="case-block">
-        <p class="case-label">Key Business Insights &amp; Impact</p>
+        <p class="case-label"><span class="sec-n">04</span>Key Business Insights &amp; Impact</p>
         <ul class="case-list">
-          <li><b>Growth in 2025:</b> sales rose 7.8% to £143.5K (from £133.1K), driven by more transactions (597 vs 543), while average spend per transaction dipped from £245.15 to £240.39.</li>
-          <li><b>One store dominates:</b> Regent Street brings in 40.4% of all sales from 2006 to 2025, twice as much as Oxford Street (20.1%). The other three stores bring in 10% to 16% each, and Regent Street is the top store in 207 of the 221 months with data (94%).</li>
-          <li><b>Volume, not basket size:</b> average spend is £249 to £256 in every store and £250 to £253 in every category. Regent Street’s lead comes from 4,070 transactions, twice Oxford Street and four times Carnaby Street.</li>
-          <li><b>Store growth:</b> every store grew in 2025, led by City of London, while Regent Street grew the least.</li>
-          <li><b>Category mix:</b> Home makes up 4,650 transactions, almost half of the total. Accessories (+31.8%) and Home (+21.5%) produced all of the 2025 growth, while Womenswear (−32.7%), Footwear (−13.6%) and Menswear (−11.8%) fell.</li>
-          <li><b>2025 trend:</b> the 3-month moving average rose from £10.6K in January to about £12.8K by August. August was the best month (£14.1K) and December the weakest (£9.9K).</li>
+          <li><b>Growth:</b> 2025 sales up 7.8% to &pound;143.5K, from more transactions (597 vs 543).</li>
+          <li><b>One store dominates:</b> Regent Street brings in 40.4% of all sales since 2006.</li>
+          <li><b>Consistent leader:</b> Regent Street was top in 207 of 221 months (94%).</li>
+          <li><b>Volume, not basket:</b> spend per transaction is &pound;249&ndash;&pound;256 in every store.</li>
+          <li><b>Category mix:</b> Accessories (+31.8%) and Home (+21.5%) drove all 2025 growth.</li>
+          <li><b>2025 trend:</b> the 3-month average rose from &pound;10.6K to &pound;12.8K by August.</li>
         </ul>
       </div>
 
       <div class="case-block after-figs">
-        <p class="case-label">Recommendations</p>
+        <p class="case-label"><span class="sec-n">05</span>Recommendations</p>
         <ol class="recs">
           <li><b>Raise basket size at Regent Street.</b> It has the most transactions but grew the least, so cross-selling Home and Accessories there would lift sales without needing more footfall.</li>
           <li><b>Recover Womenswear.</b> It fell 32.7% in 2025, the biggest drop of any category.</li>
@@ -452,7 +453,7 @@ ORDER BY months_at_number_1 DESC;</code></pre>
       </div>
 
       <div class="case-block">
-        <p class="case-label">Data Quality &amp; Limitations</p>
+        <p class="case-label"><span class="sec-n">06</span>Data Quality &amp; Limitations</p>
         <ul class="case-list">
           <li><b>Gap in the data:</b> there are no transactions from June 2022 to December 2023, so year-on-year growth compares 2025 with 2024 only.</li>
           <li><b>Rows kept, not deleted:</b> the 4 future-dated rows and 7 blank-store rows stay in the clean table, so totals can always be reconciled with the raw data.</li>
@@ -462,7 +463,7 @@ ORDER BY months_at_number_1 DESC;</code></pre>
       </div>
 
       <div class="case-block reflection">
-        <p class="case-label">Reflection</p>
+        <p class="case-label"><span class="sec-n">07</span>Reflection</p>
         <ul>
           <li><b>What I learned:</b> keeping every row and reconciling totals made the cleaned data easy to trust.</li>
           <li><b>What I&rsquo;d do differently:</b> record each cleaning decision in a short data dictionary as I go.</li>
@@ -470,7 +471,7 @@ ORDER BY months_at_number_1 DESC;</code></pre>
         </ul>
       </div>
       <div class="case-block">
-        <p class="case-label">Full SQL Script</p>
+        <p class="case-label"><span class="sec-n">08</span>Full SQL Script</p>
         <details class="full-script" id="sql-script" open style="scroll-margin-top:20px">
           <summary>Full SQL script (sales_performance.sql)</summary>
           <pre><code>/* =====================================================================
