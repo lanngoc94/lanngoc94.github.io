@@ -401,6 +401,7 @@
           <li><b>Staff, not patients:</b> GP appointments fell 22.8% and other staff 25.2%, with shares unchanged.</li>
           <li><b>Demand returned:</b> national appointments rose again in May 2022.</li>
           <li><b>Concentration:</b> six ICBs hold 80% of Planned Clinical Procedures nationally.</li>
+          <li><b>Social media:</b> only 1 of 1,174 sampled tweets was about the NHS.</li>
         </ul>
         <details class="more-insights">
           <summary><span class="when-closed">See all insights (16 more)</span><span class="when-open">Hide extra insights</span></summary>
@@ -408,7 +409,7 @@
           <ul class="case-list">
             <li><b>Peak in November:</b> November 2021 was the busiest month (30.4M appointments), just ahead of October (30.3M). The quietest were August 2021 and April 2022, at about 23.9M each.</li>
             <li><b>Same shape everywhere:</b> most appointment categories rose from August to a November peak, dropped sharply in December, climbed again to March, then fell sharply in April 2022.</li>
-            <li><b>Never back to peak:</b> in November 2021 daily appointments reached about 90% of the NHS planning guideline of 1.2M a day. Usage never returned to that level, and April 2022 was the low point.</li>
+            <li><b>Never back to peak:</b> in November 2021 daily appointments reached about 1.01M, 84% of the NHS planning guideline of 1.2M a day (counting 30 calendar days a month). Usage never returned to that level, and April 2022 was the low point.</li>
             <li><b>Scale:</b> the data covers 106 sub-ICB locations. The five busiest were North West London (6.98M), North East London (5.34M), Kent and Medway (5.21M), Hampshire and Isle of Wight (4.71M) and South East London (4.36M).</li>
           </ul>
           <h3 class="insight-theme"><span class="n">02</span>Where appointments concentrate</h3>
@@ -433,7 +434,8 @@
             <li><b>Very low engagement:</b> 526 tweets in the sample had no retweets and 1,027 had no likes; most had fewer than 5 reactions.</li>
             <li><b>Generic hashtags dominate:</b> #healthcare appeared 716 times. After grouping similar tags, health-related tags led with 1,180 uses, far ahead of #tech (179) and #pharma (105).</li>
             <li><b>Mildly positive, mostly opinion:</b> average polarity was 0.17 and subjectivity 0.33. 208 tweets were highly emotional or personal, against only 13 factual complaints.</li>
-            <li><b>Barely about the NHS:</b> only one tweet in the sample was about the NHS, so this data cannot work as an early-warning signal.</li>
+            <li><b>Barely about the NHS:</b> only 1 of the 1,174 tweets in the sample was about the NHS, so this data cannot work as an early-warning signal.</li>
+            <li><b>Sentiment scores mislead:</b> the tweets TextBlob rated most positive (a perfect 1.0) were adverts for accounting software, so a polarity score alone says little about patient experience.</li>
           </ul>
       
         </details>
@@ -447,6 +449,7 @@
           <li><b>Set a target to close the gap to the national average.</b> BOB ICB would need roughly 237 more appointments per 1,000 patients to match England, a clear and trackable goal.</li>
           <li><b>Clean up &ldquo;Unmapped&rdquo; and &ldquo;Inconsistent Mapping&rdquo; records.</b> Appointments that are not classified properly hide where capacity goes and make the ICB harder to compare with its peers.</li>
           <li><b>Send automated appointment reminders.</b> Reminders are a low-cost way to cut non-attendance and get more out of appointments that already exist.</li>
+          <li><b>Ask patients why, instead of buying social media data.</b> Only 1 of 1,174 sampled tweets was about the NHS, and none of the datasets record why appointments are missed. A one-question reason prompt when patients cancel or miss an appointment would capture that &ldquo;why&rdquo; directly, at almost no cost.</li>
           <li><b>Benchmark against similar-sized peers.</b> E54000051 and E54000052 had similar capacity to BOB ICB in November but lost less of the national share by April, so they are the first places to compare working practices.</li>
           <li><b>Check the low share of Planned Clinics.</b> BOB ICB records 4.83% of appointments as Planned Clinics against 9.46% nationally, and more Planned Clinical Procedures (12.31% vs 8.68%), which may be a recording difference rather than a service one.</li>
           <li><b>Move to longer, more flexible contracts.</b> The drop came across almost all ICBs after the financial year ended, so planning capacity on longer, flexible contracts rather than short fixed-term ones would be more sustainable.</li>
@@ -517,7 +520,7 @@ gap_pct = round((bob_rate - national_rate) / national_rate * 100, 1)
           <li><b>Sense-checked first:</b> all three datasets were checked for missing values and data types, and North West London&rsquo;s 31% share of Planned Clinics was validated against registered patients rather than dismissed as duplicates.</li>
           <li><b>Unclassified records:</b> a noticeable share of appointments sits under the &ldquo;Unmapped&rdquo; service setting, which limits how precisely capacity can be attributed.</li>
           <li><b>No reasons for missed appointments:</b> none of the datasets record why appointments are missed, or any symptom or condition data, so non-attendance cannot be traced to its causes.</li>
-          <li><b>Daily figures are estimates:</b> daily utilisation was approximated as monthly totals divided by 30, then compared with the 1.2M-a-day planning guideline.</li>
+          <li><b>Daily figures depend on one assumption:</b> I divided monthly totals by 30 calendar days. Using November 2021&rsquo;s 22 working days instead gives about 1.38M a day, above the 1.2M guideline, so whether capacity looks comfortable or stretched depends on this choice.</li>
           <li><b>Short time window:</b> 11 months of data (Aug 2021&ndash;Jun 2022) is not enough to separate seasonal patterns from one-off effects.</li>
           <li><b>Possible reporting effects:</b> the steady national rise in Care Home Round appointments may reflect changes in how activity is recorded rather than in demand.</li>
         </ul>
