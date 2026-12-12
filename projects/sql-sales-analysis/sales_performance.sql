@@ -160,9 +160,9 @@ WHERE sales_year IN (2024, 2025)
 GROUP BY sales_year
 ORDER BY sales_year;
 
--- In general, Total sales values of 2025 was larger than 2024 (143510.59 vs 133114.03)
--- more transaction in 2025 (597 vs 543)
--- while average sales per transaction in 2024 was slightly higher (245.15 vs 240.39)
+-- Overall, total sales in 2025 were higher than in 2024 (143,510.59 vs 133,114.03),
+-- with more transactions in 2025 (597 vs 543),
+-- while average sales per transaction were slightly higher in 2024 (245.15 vs 240.39).
 
 
 -- Q2. How do sales move month by month, and which store leads?
@@ -189,7 +189,7 @@ WHERE sales_year <= 2025 AND store_name <> 'Unknown'
 GROUP BY store_name
 ORDER BY pct_of_total DESC;
 
--- Regent Street accounts for 40.4% in total sales of the company, which is twice as much as the 2nd store Oxford Street.
+-- Regent Street accounts for 40.4% of the company's total sales, twice as much as the second store, Oxford Street.
 -- The other 3 stores each bring in between 10% and 16%.
 
 -- Q4. Which stores grew or shrank compared with the year before?
@@ -206,8 +206,8 @@ WHERE store_name <> 'Unknown'
 GROUP BY store_name) as yearly
 ORDER BY growth_pct DESC;
 
--- All stores show growth from 2024 to 2025, with City of London stores being the highest growth 
--- and Regent Street being the least. 
+-- All stores grew from 2024 to 2025, with City of London growing the most
+-- and Regent Street the least.
 
 -- Q5. Do the busiest stores also have the highest spend per transaction?
 
@@ -221,7 +221,7 @@ ORDER BY number_of_transactions DESC;
 
 -- Customers spend about the same per transaction in every store, between £249 and £256.
 -- Regent Street has 4,070 transactions, twice as many as Oxford Street and four times as many as Carnaby Street, 
--- while the busiest stores don't have the highest average spend.
+-- so the busiest stores do not have the highest average spend.
 
 -- Q6. Which categories sell most often, and which earn most per transaction?
 
@@ -234,9 +234,9 @@ GROUP BY product_category
 ORDER BY number_of_transactions DESC;
 
 -- Average spend is almost the same across different product categories.
--- Home dominates at 4650 transactions, almost half of all transactions 
+-- Home dominates with 4,650 transactions, almost half of all transactions
 -- and more than twice as many as Accessories.
--- Footwear and Womenswear saw the smallest number of sales with under 1,000 each.
+-- Footwear and Womenswear had the fewest sales, under 1,000 each.
 
 
 -- Q7. Which categories grew or shrank compared with the year before?
@@ -251,7 +251,7 @@ GROUP BY product_category) AS yearly
 ORDER BY pct_change DESC;
 
 -- Total sales grew about 8% in 2025, from £133K to £144K, 
--- and all of that growth came from Accessories (+31.8%) and Home (+21.5%)
+-- and all of that growth came from Accessories (+31.8%) and Home (+21.5%).
 -- The clothing and footwear categories all fell, with Womenswear dropping the most at -32.7%.
 
 -- Q8. Which store is number 1 most often, month by month? (CTE + DENSE_RANK)
@@ -294,7 +294,7 @@ ORDER BY sales_month;
 
 -- Sales in 2025 built steadily to £143.5K, 
 -- and the 3-month average rose from £10.6K in January to around £12.8K by August, 
--- before dips in September and December pulled it back slightly
+-- before dips in September and December pulled it back slightly.
 -- August was the best month (£14.1K) and December the weakest (£9.9K).
 
 /* End of script */
