@@ -542,9 +542,9 @@ survey3['review_vader_label'] = survey3['review_vader_compound'].apply(get_vader
       <div class="case-block reflection">
         <p class="case-label">Reflection</p>
         <ul>
-          <li><b>What I learned:</b> a high score on one test split can flatter a model.</li>
-          <li><b>What I&rsquo;d do differently:</b> use cross-validation before reporting the decision tree&rsquo;s 0.977 R&sup2;.</li>
-          <li><b>How I&rsquo;ll use it:</b> I now test a result on more than one sample before presenting a figure to stakeholders, the same way I cross-check declarations at MSC.</li>
+          <li><b>What I learned:</b> a chart title should state the message, not describe the chart. &ldquo;Group 3 gives the best return on investment&rdquo; is more useful to stakeholders than &ldquo;Customer segments by income and score&rdquo;, and naming clusters such as &ldquo;High Spenders&rdquo; instead of &ldquo;Cluster 0&ndash;4&rdquo; makes the segments usable for non-technical readers.</li>
+          <li><b>What I&rsquo;d do differently:</b> pull the regression coefficients from <code>model.params</code> instead of hardcoding them, cross-validate the decision tree before reporting its 0.977 R&sup2;, and link each customer segment to its review sentiment so every group has a clear KPI.</li>
+          <li><b>How I&rsquo;ll use it:</b> in every report I now write takeaway titles, name groups in plain language, and build calculations that update automatically when the data changes.</li>
         </ul>
       </div>
       <details class="full-script">
