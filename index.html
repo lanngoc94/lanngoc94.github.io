@@ -334,6 +334,7 @@
   .card-data b{color:var(--warm); font-weight:600;}
   .card .card-data{margin-top:auto;}
   .card .card-data + .stack{margin-top:0; padding-top:0;}
+  .card-metric{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;} .card-metric .cm-val{font-family:'Fraunces', serif; font-size:1.7rem; font-weight:600; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums;} .card-metric .cm-lbl{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft);}
 </style>
 </head>
 <body>
@@ -381,6 +382,7 @@
         <div class="card-thumb"><img src="travel-executive-summary.png" alt="Executive summary view across the full extended dataset — total spend, CO2 emissions, distance, and agency-fee-cap KPIs alongside trip volume, route-level emissions, journey-type comparisons, and exchange-cost analysis." loading="lazy"></div>
         <div class="card-body">
           <span class="card-kicker">Travel cost &amp; carbon analytics · group project · Jul to Sep 2026, 7 weeks</span>
+          <div class="card-metric"><span class="cm-val">&euro;332K</span><span class="cm-lbl">agency fees above the &euro;66 cap</span></div>
           <h3>Travel Operations &amp; Carbon/Cost Tracking — Humanitarian Organisation Employer Project</h3>
           <p>Bringing €18.64M of travel spend and 21.37K tonnes of CO2 into one view revealed quick wins: switching a single layover on the Kinshasa–Kigali route alone would cut about 41 tonnes, with no policy change needed.</p>
           <p class="card-data"><b>Data:</b> multi-source travel agency exports, rebuilt into trip-level records</p>
@@ -392,6 +394,7 @@
         <div class="card-thumb"><img src="sales_dashboard.png" alt="Power BI Sales Performance Dashboard: KPI cards for total sales, transactions, average sales per store and per transaction with year-on-year change; monthly sales by store; sales growth by store and by product category; transaction volume versus average spend by store and by category; and a product category share matrix by store." loading="lazy"></div>
         <div class="card-body">
           <span class="card-kicker">Retail sales · Part 1 of 2 · Power BI · Oct 2026, 1 week</span>
+          <div class="card-metric"><span class="cm-val">+7.7%</span><span class="cm-lbl">2025 sales growth, from more transactions</span></div>
           <h3>Retail Sales Performance Dashboard — Multi-Store Retailer</h3>
           <p>Sales grew 7.7% year on year, led by City of London (+23.6%). Home makes up about half of every store's sales, and Womenswear fell 33% even though its customers spend the most per transaction (£256), so it is worth recovering rather than dropping.</p>
           <p class="card-data"><b>Data:</b> Retail Dataset, 10,000 transactions, 5 London stores</p>
@@ -403,6 +406,7 @@
         <div class="card-thumb"><img src="sql-sales-analysis.png" alt="SQL query using the window function SUM() OVER () to calculate each store's share of total sales, with the result table showing Regent Street at 40.4%, Oxford Street 20.1%, Bond Street 15.8%, City of London 13.5% and Carnaby Street 10.2%." loading="lazy"></div>
         <div class="card-body">
           <span class="card-kicker">Retail sales · Part 2 of 2 · SQL · Dec 2026, 1 week</span>
+          <div class="card-metric"><span class="cm-val">40.4%</span><span class="cm-lbl">of all sales from one store since 2006</span></div>
           <h3>Sales Data Cleaning &amp; Analysis in SQL — Multi-Store Retailer</h3>
           <p>Cleaned 10,000 transactions in PostgreSQL with no rows lost, then used CTEs and window functions to show Regent Street brings in 40.4% of sales because of footfall, not basket size: customers spend about £250 in every store.</p>
           <p class="card-data"><b>Data:</b> Retail Dataset, 10,000 transactions across 4 tables</p>
@@ -414,6 +418,7 @@
         <div class="card-thumb"><img src="2market-dashboard.png" alt="2Market Customer and Marketing Channels Analysis Power BI dashboard: headline KPI cards (largest customer base, highest ROI age group, highest spending income bracket, category and channel), spend by income bracket and education, spend by product category, customers by age group and marital status, in-store versus online purchases by age, lead conversion and website visits by marketing channel, and customers and spend by country." loading="lazy"></div>
         <div class="card-body">
           <span class="card-kicker">Marketing &amp; customer analytics · Feb to Apr 2026, 7 weeks</span>
+          <div class="card-metric"><span class="cm-val">49%</span><span class="cm-lbl">of $1.26M spend comes from Spain</span></div>
           <h3>Customer Behaviour &amp; Market Segmentation — 2Market</h3>
           <p>Spain holds 49% of the $1.26M spend, and Alcohol and Meat make up 78% of it. The best return lies in Twitter and Email campaigns aimed at middle-income customers aged 45+, not in spreading budget across smaller markets.</p>
           <p class="card-data"><b>Data:</b> 2,212 customer records with spend and channel data</p>
@@ -425,6 +430,7 @@
         <div class="card-thumb"><img src="fig02.png" alt="Dumbbell chart comparing average daily appointments in November 2021 versus April 2022 across the top 10 NHS ICBs by volume, with NHS BOB ICB (E54000044) showing the steepest decline at -23.4%" loading="lazy"></div>
         <div class="card-body">
           <span class="card-kicker">Healthcare operations · Apr to Jun 2026, 8 weeks</span>
+          <div class="card-metric"><span class="cm-val">&minus;23.4%</span><span class="cm-lbl">appointment drop traced to capacity, not demand</span></div>
           <h3>Healthcare Operations &amp; Capacity Analysis — NHS</h3>
           <p>BOB ICB's 23.4% drop in appointments was a capacity problem, not falling demand, so it can be fixed by redesigning bookings and closing data-quality gaps rather than hiring more staff.</p>
           <p class="card-data"><b>Data:</b> 1.55M rows across 3 NHS England datasets</p>
@@ -436,6 +442,7 @@
         <div class="card-thumb"><img src="fig05.png" alt="Scatter plot of predicted versus actual loyalty points from the linear regression model, showing negative predictions at the low end and underestimation at the high end" loading="lazy"></div>
         <div class="card-body">
           <span class="card-kicker">Predictive modelling &amp; NLP · Jun to Jul 2026, 7 weeks</span>
+          <div class="card-metric"><span class="cm-val">2.5x</span><span class="cm-lbl">loyalty points for high-scoring customers</span></div>
           <h3>Predictive Modelling &amp; Sentiment Analysis — Turtle Games</h3>
           <p>Customer score and income together explain 83% of loyalty points, and customers scoring above 67 earn about 2.5x the points of the rest, which makes high-engagement customers the clear focus for loyalty spend.</p>
           <p class="card-data"><b>Data:</b> 2,000 customer records with review text</p>
