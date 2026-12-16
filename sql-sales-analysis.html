@@ -351,6 +351,12 @@
   .reflection li b{color:var(--ink);}
   .case-label .sec-n{display:inline-block; margin-right:8px; padding:1px 6px; border-radius:4px; background:var(--warm-soft); color:var(--warm); font-variant-numeric:tabular-nums;}
   /* case-label-big */ .case-label{font-size:16px; letter-spacing:0.06em; margin-bottom:8px;} .case-label .sec-n{font-size:14px;}
+  details.more-recs{margin-top:10px;}
+  details.more-recs summary{cursor:pointer; list-style:none; font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600; color:var(--accent); display:inline-flex; align-items:center; gap:8px;}
+  details.more-recs summary::-webkit-details-marker{display:none;}
+  details.more-recs summary::before{content:"▸"; font-size:11px; transition:transform 0.15s ease;}
+  details.more-recs[open] summary::before{transform:rotate(90deg);}
+  details.more-recs ol{margin-top:10px;}
 </style>
 </head>
 <body>
@@ -448,9 +454,13 @@ ORDER BY months_at_number_1 DESC;</code></pre>
           <li><b>Raise basket size at Regent Street.</b> It has the most transactions but grew the least, so cross-selling Home and Accessories there would lift sales without needing more footfall.</li>
           <li><b>Recover Womenswear.</b> It fell 32.7% in 2025, the biggest drop of any category.</li>
           <li><b>Protect Home and build on Accessories.</b> Together they produced all of the 2025 growth and pair naturally for cross-selling.</li>
+        </ol>
+        <details class="more-recs"><summary>More recommendations (2)</summary>
+        <ol class="recs" start="4">
           <li><b>Check December before acting on it.</b> A December low is unusual for retail, so confirm the month’s data is complete first.</li>
           <li><b>Fix data capture at the source.</b> Make store name mandatory at the till, add customer 500 to the customer table, and block future dates on entry.</li>
         </ol>
+        </details>
       </div>
 
       <div class="case-block">

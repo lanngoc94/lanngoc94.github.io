@@ -361,6 +361,12 @@
   .reflection li b{color:var(--ink);}
   .case-label .sec-n{display:inline-block; margin-right:8px; padding:1px 6px; border-radius:4px; background:var(--warm-soft); color:var(--warm); font-variant-numeric:tabular-nums;}
   /* case-label-big */ .case-label{font-size:16px; letter-spacing:0.06em; margin-bottom:8px;} .case-label .sec-n{font-size:14px;}
+  details.more-recs{margin-top:10px;}
+  details.more-recs summary{cursor:pointer; list-style:none; font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600; color:var(--accent); display:inline-flex; align-items:center; gap:8px;}
+  details.more-recs summary::-webkit-details-marker{display:none;}
+  details.more-recs summary::before{content:"▸"; font-size:11px; transition:transform 0.15s ease;}
+  details.more-recs[open] summary::before{transform:rotate(90deg);}
+  details.more-recs ol{margin-top:10px;}
 </style>
 </head>
 <body>
@@ -454,12 +460,16 @@
           <li><b>Focus loyalty rewards on high-engagement customers.</b> Customers scoring above 67 earn about 2.5x the points of the rest, so raising customer score is the strongest lever the programme has.</li>
           <li><b>Move customers out of the 0&ndash;2,000 points tier.</b> A noticeable share of customers in every segment sits in this low tier, including some on incomes above &pound;60k, and review feedback can show what would move them up.</li>
           <li><b>Re-engage the well-paid but disengaged segment.</b> 330 customers earn &pound;55k&ndash;&pound;105k+ but score only 1&ndash;40, so they have spending power the programme is not capturing.</li>
+        </ol>
+        <details class="more-recs"><summary>More recommendations (5)</summary>
+        <ol class="recs" start="4">
           <li><b>Use the regression for mid-tier forecasting only.</b> It predicts typical customers well but goes negative near zero points and underestimates customers above about 4,000 points.</li>
           <li><b>Highlight educational and therapeutic value.</b> Reviewers who mentioned educational or therapeutic use were consistently positive, so positioning products that way could attract a wider, more engaged audience.</li>
           <li><b>Improve product instructions.</b> &ldquo;Complicated instructions&rdquo; was one of the most common complaints, and visual step-by-step guides, ideally with images or video links, would address it.</li>
           <li><b>Review age-range labelling.</b> Several reviewers said products did not suit the advertised age, a direct cause of disappointment and returns.</li>
           <li><b>Tighten quality checks before shipping.</b> Incomplete kits and mismatched parts appear in the most negative reviews, so pre-shipment checks would directly cut 1-star reviews.</li>
         </ol>
+        </details>
       </div>
       <figure class="dashboard-shot">
         <img src="fig05.png" alt="Scatter plot of predicted versus actual loyalty points from the linear regression model, showing negative predictions at the low end and underestimation at the high end" loading="lazy">

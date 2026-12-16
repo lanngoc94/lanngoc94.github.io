@@ -360,6 +360,12 @@
   .reflection li b{color:var(--ink);}
   .case-label .sec-n{display:inline-block; margin-right:8px; padding:1px 6px; border-radius:4px; background:var(--warm-soft); color:var(--warm); font-variant-numeric:tabular-nums;}
   /* case-label-big */ .case-label{font-size:16px; letter-spacing:0.06em; margin-bottom:8px;} .case-label .sec-n{font-size:14px;}
+  details.more-recs{margin-top:10px;}
+  details.more-recs summary{cursor:pointer; list-style:none; font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600; color:var(--accent); display:inline-flex; align-items:center; gap:8px;}
+  details.more-recs summary::-webkit-details-marker{display:none;}
+  details.more-recs summary::before{content:"▸"; font-size:11px; transition:transform 0.15s ease;}
+  details.more-recs[open] summary::before{transform:rotate(90deg);}
+  details.more-recs ol{margin-top:10px;}
 </style>
 </head>
 <body>
@@ -449,6 +455,9 @@
           <li><b>Make better use of existing capacity before hiring.</b> GP and other practice staff appointments fell together while the patient mix stayed flat, so the gap is in capacity used, not in demand.</li>
           <li><b>Start with the booking system.</b> Same-day bookings held at about 46% of the total every month, which shows a reactive system by design and the natural place to redesign.</li>
           <li><b>Set a target to close the gap to the national average.</b> BOB ICB would need roughly 237 more appointments per 1,000 patients to match England, a clear and trackable goal.</li>
+        </ol>
+        <details class="more-recs"><summary>More recommendations (6)</summary>
+        <ol class="recs" start="4">
           <li><b>Clean up &ldquo;Unmapped&rdquo; and &ldquo;Inconsistent Mapping&rdquo; records.</b> Appointments that are not classified properly hide where capacity goes and make the ICB harder to compare with its peers.</li>
           <li><b>Pilot automated appointment reminders for six months.</b> Start with Other Practice Staff appointments, aim to cut missed appointments by 5%, and compare attendance before and after the pilot. Reminders are a low-cost way to get more out of appointments that already exist.</li>
           <li><b>Ask patients why, instead of buying social media data.</b> Only 1 of 1,174 sampled tweets was about the NHS, and none of the datasets record why appointments are missed. A one-question reason prompt when patients cancel or miss an appointment would capture that &ldquo;why&rdquo; directly, at almost no cost.</li>
@@ -456,6 +465,7 @@
           <li><b>Check the low share of Planned Clinics.</b> BOB ICB records 4.83% of appointments as Planned Clinics against 9.46% nationally, and more Planned Clinical Procedures (12.31% vs 8.68%), which may be a recording difference rather than a service one.</li>
           <li><b>Move to longer, more flexible contracts.</b> The drop came across almost all ICBs after the financial year ended, so planning capacity on longer, flexible contracts rather than short fixed-term ones would be more sustainable.</li>
         </ol>
+        </details>
       </div>
       <figure class="dashboard-shot">
         <img src="fig02.png" alt="Dumbbell chart comparing average daily appointments in November 2021 versus April 2022 across the top 10 NHS ICBs by volume, with NHS BOB ICB (E54000044) showing the steepest decline at -23.4%" loading="lazy">
